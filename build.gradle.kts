@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
-    alias(libs.plugins.ktlint)
+    alias(libs.plugins.ktfmt)
 }
 
 repositories {
@@ -26,9 +26,6 @@ kotlin {
     )
 }
 
-ktlint {
-    version.set(
-        libs.versions.ktlint.version
-            .get(),
-    )
+ktfmt {
+    kotlinLangStyle()
 }
