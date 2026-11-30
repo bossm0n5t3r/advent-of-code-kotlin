@@ -3,16 +3,12 @@ package aoc2022
 import utils.asInputStream
 import utils.verify
 
-/**
- * --- Day 8: Treetop Tree House ---
- */
+/** --- Day 8: Treetop Tree House --- */
 fun main() {
     val trees =
-        "2022/Day08.txt"
-            .asInputStream()
-            .bufferedReader()
-            .readLines()
-            .map { it.toCharArray().map { c -> c.digitToInt() } }
+        "2022/Day08.txt".asInputStream().bufferedReader().readLines().map {
+            it.toCharArray().map { c -> c.digitToInt() }
+        }
 
     fun part1(): Int {
         val (m, n) = (trees.size to trees.first().size)

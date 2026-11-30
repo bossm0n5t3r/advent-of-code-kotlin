@@ -2,9 +2,7 @@ package aoc2022
 
 import utils.solve
 
-/**
- * --- Day 4: Camp Cleanup ---
- */
+/** --- Day 4: Camp Cleanup --- */
 object Day04 {
     fun part1(): Int =
         solve(2022) { lines ->
@@ -12,10 +10,14 @@ object Day04 {
             lines.forEach { line ->
                 val (firstSections, secondSections) =
                     line.split(",").map { sectionPair ->
-                        val (startSection, endSection) = sectionPair.split("-").map { intStr -> intStr.toInt() }
+                        val (startSection, endSection) =
+                            sectionPair.split("-").map { intStr -> intStr.toInt() }
                         (startSection..endSection).toSet()
                     }
-                if (firstSections.containsAll(secondSections) || secondSections.containsAll(firstSections)) {
+                if (
+                    firstSections.containsAll(secondSections) ||
+                        secondSections.containsAll(firstSections)
+                ) {
                     result++
                 }
             }
@@ -28,7 +30,8 @@ object Day04 {
             lines.forEach { line ->
                 val (firstSections, secondSections) =
                     line.split(",").map { sectionPair ->
-                        val (startSection, endSection) = sectionPair.split("-").map { intStr -> intStr.toInt() }
+                        val (startSection, endSection) =
+                            sectionPair.split("-").map { intStr -> intStr.toInt() }
                         (startSection..endSection).toSet()
                     }
                 if (firstSections.intersect(secondSections).isNotEmpty()) {

@@ -9,9 +9,7 @@ private const val RESOURCE_PATH = "src/main/resources"
 
 fun String.asInputStream() = File("$RESOURCE_PATH/aoc$this").inputStream()
 
-/**
- * Reads and works for each line from the given input txt file.
- */
+/** Reads and works for each line from the given input txt file. */
 fun String.readInputForEachLine(work: (String) -> Unit) =
     this.asInputStream().bufferedReader().forEachLine {
         work(it)
@@ -29,17 +27,13 @@ fun <T> solve(
     function: (lines: List<String>) -> T,
 ): T = function(getInputFile(Year.of(year)).readLines())
 
-/**
- * Converts string to md5 hash.
- */
+/** Converts string to md5 hash. */
 fun String.md5() =
     BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteArray()))
         .toString(16)
         .padStart(32, '0')
 
-/**
- * Print first and Verify first == second
- */
+/** Print first and Verify first == second */
 fun <T> Pair<T, T>.verify() {
     println(first)
     require(first == second) {

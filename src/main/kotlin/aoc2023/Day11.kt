@@ -4,11 +4,11 @@ import utils.Point
 import utils.solve
 import utils.verify
 
-/**
- * --- Day 11: Cosmic Expansion ---
- */
+/** --- Day 11: Cosmic Expansion --- */
 fun main() {
-    fun getNoGalaxiesRowsAndColsAndGalaxies(image: List<List<String>>): Triple<Set<Int>, Set<Int>, List<Point>> {
+    fun getNoGalaxiesRowsAndColsAndGalaxies(
+        image: List<List<String>>,
+    ): Triple<Set<Int>, Set<Int>, List<Point>> {
         val noGalaxiesRows = mutableSetOf<Int>()
         val noGalaxiesCols = image.first().indices.toMutableSet()
         val galaxies = mutableSetOf<Point>()
@@ -33,10 +33,7 @@ fun main() {
 
     fun part1() =
         solve(2023) { lines ->
-            val image =
-                lines
-                    .map { it.split("").toMutableList() }
-                    .toMutableList()
+            val image = lines.map { it.split("").toMutableList() }.toMutableList()
 
             val (
                 noGalaxiesRows,
@@ -51,7 +48,11 @@ fun main() {
                 for (other in galaxiesMutableList) {
                     val dr = (minOf(cur.x, other.x)..<maxOf(cur.x, other.x)).toSet()
                     val dc = (minOf(cur.y, other.y)..<maxOf(cur.y, other.y)).toSet()
-                    result += dr.size + dc.size + noGalaxiesRows.intersect(dr).size + noGalaxiesCols.intersect(dc).size
+                    result +=
+                        dr.size +
+                            dc.size +
+                            noGalaxiesRows.intersect(dr).size +
+                            noGalaxiesCols.intersect(dc).size
                 }
             }
 
@@ -60,10 +61,7 @@ fun main() {
 
     fun part2() =
         solve(2023) { lines ->
-            val image =
-                lines
-                    .map { it.split("").toMutableList() }
-                    .toMutableList()
+            val image = lines.map { it.split("").toMutableList() }.toMutableList()
 
             val (
                 noGalaxiesRows,
@@ -80,7 +78,9 @@ fun main() {
                     val dr = (minOf(cur.x, other.x)..<maxOf(cur.x, other.x)).toSet()
                     val dc = (minOf(cur.y, other.y)..<maxOf(cur.y, other.y)).toSet()
                     result += dr.size + dc.size
-                    result += noGalaxiesRows.intersect(dr).size * times + noGalaxiesCols.intersect(dc).size * times
+                    result +=
+                        noGalaxiesRows.intersect(dr).size * times +
+                            noGalaxiesCols.intersect(dc).size * times
                 }
             }
 

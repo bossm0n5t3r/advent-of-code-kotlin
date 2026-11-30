@@ -3,19 +3,13 @@ package aoc2023
 import utils.getInputFile
 import utils.verify
 
-/**
- * --- Day 3: Gear Ratios ---
- */
+/** --- Day 3: Gear Ratios --- */
 fun main() {
     val dr = intArrayOf(-1, -1, -1, 0, 0, 1, 1, 1)
     val dc = intArrayOf(-1, 0, 1, -1, 1, -1, 0, 1)
 
     fun part1(): Int {
-        val engineSchematic =
-            getInputFile()
-                .readLines()
-                .map { it.toCharArray() }
-                .toTypedArray()
+        val engineSchematic = getInputFile().readLines().map { it.toCharArray() }.toTypedArray()
         val r = engineSchematic.size
         val c = engineSchematic.first().size
         val symbols = mutableListOf<Pair<Int, Int>>()
@@ -39,13 +33,21 @@ fun main() {
                     visited[nr][nc] = true
                     var tmp = engineSchematic[nr][nc].toString()
                     var tmpCLeft = nc - 1
-                    while (tmpCLeft >= 0 && visited[nr][tmpCLeft].not() && engineSchematic[nr][tmpCLeft].isDigit()) {
+                    while (
+                        tmpCLeft >= 0 &&
+                            visited[nr][tmpCLeft].not() &&
+                            engineSchematic[nr][tmpCLeft].isDigit()
+                    ) {
                         tmp = "${engineSchematic[nr][tmpCLeft]}$tmp"
                         visited[nr][tmpCLeft] = true
                         tmpCLeft--
                     }
                     var tmpCRight = nc + 1
-                    while (tmpCRight < c && visited[nr][tmpCRight].not() && engineSchematic[nr][tmpCRight].isDigit()) {
+                    while (
+                        tmpCRight < c &&
+                            visited[nr][tmpCRight].not() &&
+                            engineSchematic[nr][tmpCRight].isDigit()
+                    ) {
                         tmp = "$tmp${engineSchematic[nr][tmpCRight]}"
                         visited[nr][tmpCRight] = true
                         tmpCRight++
@@ -58,11 +60,7 @@ fun main() {
     }
 
     fun part2(): Int {
-        val engineSchematic =
-            getInputFile()
-                .readLines()
-                .map { it.toCharArray() }
-                .toTypedArray()
+        val engineSchematic = getInputFile().readLines().map { it.toCharArray() }.toTypedArray()
         val r = engineSchematic.size
         val c = engineSchematic.first().size
         val gears = mutableListOf<Pair<Int, Int>>()
@@ -87,13 +85,21 @@ fun main() {
                     visited[nr][nc] = true
                     var tmp = engineSchematic[nr][nc].toString()
                     var tmpCLeft = nc - 1
-                    while (tmpCLeft >= 0 && visited[nr][tmpCLeft].not() && engineSchematic[nr][tmpCLeft].isDigit()) {
+                    while (
+                        tmpCLeft >= 0 &&
+                            visited[nr][tmpCLeft].not() &&
+                            engineSchematic[nr][tmpCLeft].isDigit()
+                    ) {
                         tmp = "${engineSchematic[nr][tmpCLeft]}$tmp"
                         visited[nr][tmpCLeft] = true
                         tmpCLeft--
                     }
                     var tmpCRight = nc + 1
-                    while (tmpCRight < c && visited[nr][tmpCRight].not() && engineSchematic[nr][tmpCRight].isDigit()) {
+                    while (
+                        tmpCRight < c &&
+                            visited[nr][tmpCRight].not() &&
+                            engineSchematic[nr][tmpCRight].isDigit()
+                    ) {
                         tmp = "$tmp${engineSchematic[nr][tmpCRight]}"
                         visited[nr][tmpCRight] = true
                         tmpCRight++

@@ -20,9 +20,7 @@ tasks.test {
 
 kotlin {
     jvmToolchain(
-        libs.versions.jdk.version
-            .get()
-            .toInt(),
+        libs.versions.jdk.version.get().toInt(),
     )
 }
 

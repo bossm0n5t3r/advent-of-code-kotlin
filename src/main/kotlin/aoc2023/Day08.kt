@@ -3,9 +3,7 @@ package aoc2023
 import utils.solve
 import utils.verify
 
-/**
- * --- Day 8: Haunted Wasteland ---
- */
+/** --- Day 8: Haunted Wasteland --- */
 fun main() {
     data class Node(
         val cur: String,
@@ -17,11 +15,7 @@ fun main() {
     }
 
     fun String.toInstructions(): List<Int> =
-        this
-            .replace('L', '0')
-            .replace('R', '1')
-            .toCharArray()
-            .map { it.digitToInt() }
+        this.replace('L', '0').replace('R', '1').toCharArray().map { it.digitToInt() }
 
     fun part1() =
         solve(2023) { lines ->
@@ -39,7 +33,8 @@ fun main() {
                             .let { (cur, left, right) ->
                                 Node(cur, listOf(left, right))
                             }
-                    }.associateBy { it.cur }
+                    }
+                    .associateBy { it.cur }
 
             var steps = 0
             var curPos = "AAA"
@@ -89,7 +84,8 @@ fun main() {
                                     }
                                 }
                             }
-                    }.associateBy { it.cur }
+                    }
+                    .associateBy { it.cur }
 
             initialNodes
                 .map {
@@ -103,7 +99,8 @@ fun main() {
                         }
                     }
                     steps
-                }.let {
+                }
+                .let {
                     it.reduce { acc, bigInteger -> lcm(acc, bigInteger) }
                 } * instructions.size
         }

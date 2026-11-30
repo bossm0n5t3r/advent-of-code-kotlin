@@ -2,9 +2,7 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 4: Ceres Search ---
- */
+/** --- Day 4: Ceres Search --- */
 object Day04 {
     private val direction =
         listOf(
@@ -29,8 +27,7 @@ object Day04 {
         return direction.count label@{ (dr, dc) ->
             if (dr.all { it + r in 0 until m }.not()) return@label false
             if (dc.all { it + c in 0 until n }.not()) return@label false
-            dr
-                .map { it + r }
+            dr.map { it + r }
                 .zip(dc.map { it + c })
                 .map { this[it.first][it.second] }
                 .joinToString("") == XMAS
@@ -67,8 +64,7 @@ object Day04 {
                         if (dr.all { it + r in 0 until m }.not()) continue
                         if (dc.all { it + c in 0 until n }.not()) continue
                         val tmp =
-                            dr
-                                .map { it + r }
+                            dr.map { it + r }
                                 .zip(dc.map { it + c })
                                 .map { letters[it.first][it.second] }
                                 .joinToString("")

@@ -13,18 +13,22 @@ fun <T> Problem<T>.runProblem(
     println("=== ${this::class.simpleName} ===")
     println()
 
-    val part1 =
-        runCatching { part1() }
-            .onFailure {
-                println("Failed part1(): ${it.message}")
-                it.printStackTrace()
-            }.getOrNull()
-    val part2 =
-        runCatching { part2() }
-            .onFailure {
-                println("Failed part2(): ${it.message}")
-                it.printStackTrace()
-            }.getOrNull()
+    val part1 = runCatching {
+        part1()
+    }
+        .onFailure {
+            println("Failed part1(): ${it.message}")
+            it.printStackTrace()
+        }
+        .getOrNull()
+    val part2 = runCatching {
+        part2()
+    }
+        .onFailure {
+            println("Failed part2(): ${it.message}")
+            it.printStackTrace()
+        }
+        .getOrNull()
 
     println()
     println("part1: $part1, expected: $part1Answer, result: ${part1 == part1Answer}")

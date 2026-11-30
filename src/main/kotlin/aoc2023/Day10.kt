@@ -1,5 +1,7 @@
 package aoc2023
 
+import java.util.LinkedList
+import java.util.Queue
 import utils.Direction
 import utils.Direction.EAST
 import utils.Direction.NORTH
@@ -7,12 +9,8 @@ import utils.Direction.SOUTH
 import utils.Direction.WEST
 import utils.solve
 import utils.verify
-import java.util.LinkedList
-import java.util.Queue
 
-/**
- * --- Day 10: Pipe Maze ---
- */
+/** --- Day 10: Pipe Maze --- */
 fun main() {
     val tiles = charArrayOf('|', '-', 'L', 'J', '7', 'F')
     val pipes =
@@ -53,7 +51,10 @@ fun main() {
         val nr = curR + directionToDiff[direction]!!.first
         val nc = curC + directionToDiff[direction]!!.second
         if (nr !in maze.indices || nc !in maze.first().indices) return
-        if (directionToTiles[direction]?.contains(maze[nr][nc]) == true && !visited[loopIndex][nr][nc]) {
+        if (
+            directionToTiles[direction]?.contains(maze[nr][nc]) == true &&
+                !visited[loopIndex][nr][nc]
+        ) {
             loop[loopIndex].add(nr to nc)
             starting.offer(Triple(nr, nc, loopIndex))
             visited[loopIndex][nr][nc] = true
@@ -147,7 +148,9 @@ fun main() {
                 }
                 if (point in visited) {
                     pipes[char]!!.forEach {
-                        val moved = expandedPoint.first + directionToDiff[it]!!.first to expandedPoint.second + directionToDiff[it]!!.second
+                        val moved =
+                            expandedPoint.first + directionToDiff[it]!!.first to
+                                expandedPoint.second + directionToDiff[it]!!.second
                         expandedGrid[moved] = '#'
                     }
                 }

@@ -5,26 +5,25 @@ import utils.runProblem
 import utils.solve
 
 object Day02 : Problem<Long> {
-    private fun Long.isSimpleInvalid(): Boolean = this.toString().let { it.take(it.length / 2).repeat(2) == it }
+    private fun Long.isSimpleInvalid(): Boolean =
+        this.toString().let { it.take(it.length / 2).repeat(2) == it }
 
     private fun Pair<Long, Long>.findInvalidIds(filterFunction: (Long) -> Boolean): Long =
         (this.first..this.second)
             .filter {
                 filterFunction.invoke(it)
-            }.sum()
+            }
+            .sum()
 
     override fun part1(): Long =
         solve(2025) { lines ->
-            lines
-                .first()
-                .split(",")
-                .sumOf { range ->
-                    range
-                        .split("-")
-                        .map { it.toLong() }
-                        .let { it[0] to it[1] }
-                        .findInvalidIds { it.isSimpleInvalid() }
-                }
+            lines.first().split(",").sumOf { range ->
+                range
+                    .split("-")
+                    .map { it.toLong() }
+                    .let { it[0] to it[1] }
+                    .findInvalidIds { it.isSimpleInvalid() }
+            }
         }
 
     private fun Long.isInvalid(): Boolean {
@@ -41,16 +40,13 @@ object Day02 : Problem<Long> {
 
     override fun part2(): Long =
         solve(2025) { lines ->
-            lines
-                .first()
-                .split(",")
-                .sumOf { range ->
-                    range
-                        .split("-")
-                        .map { it.toLong() }
-                        .let { it[0] to it[1] }
-                        .findInvalidIds { it.isInvalid() }
-                }
+            lines.first().split(",").sumOf { range ->
+                range
+                    .split("-")
+                    .map { it.toLong() }
+                    .let { it[0] to it[1] }
+                    .findInvalidIds { it.isInvalid() }
+            }
         }
 }
 

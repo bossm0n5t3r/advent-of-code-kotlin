@@ -2,9 +2,7 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 5: Print Queue ---
- */
+/** --- Day 5: Print Queue --- */
 object Day05 {
     private const val PAGE_SPLITTER = '|'
     private const val PAGE_COMMA = ','
@@ -16,7 +14,8 @@ object Day05 {
             when {
                 line.contains(PAGE_SPLITTER) -> {
                     val (before, after) = line.split(PAGE_SPLITTER).map { it.toInt() }
-                    firstSection[before] = firstSection.getOrDefault(before, mutableSetOf()).apply { add(after) }
+                    firstSection[before] =
+                        firstSection.getOrDefault(before, mutableSetOf()).apply { add(after) }
                 }
                 line.contains(PAGE_COMMA) -> secondSection.add(line)
             }
@@ -26,7 +25,9 @@ object Day05 {
 
     private fun List<Int>.isRightOrder(firstSection: Map<Int, Set<Int>>): Boolean =
         this.withIndex().all { (index, page) ->
-            firstSection.getOrDefault(page, emptySet()).containsAll(this.subList(index + 1, this.size).toSet())
+            firstSection
+                .getOrDefault(page, emptySet())
+                .containsAll(this.subList(index + 1, this.size).toSet())
         }
 
     private fun String.returnMiddleNumberIfRightOrderOrZero(firstSection: Map<Int, Set<Int>>): Int {
@@ -56,10 +57,14 @@ object Day05 {
         return result
     }
 
-    private fun String.returnMiddleNumberIfIncorrectlyOrderOrZero(firstSection: Map<Int, Set<Int>>): Int {
+    private fun String.returnMiddleNumberIfIncorrectlyOrderOrZero(
+        firstSection: Map<Int, Set<Int>>,
+    ): Int {
         val pages = this.split(PAGE_COMMA).map { it.toInt() }
         val isRightOrder = pages.isRightOrder(firstSection)
-        return if (isRightOrder.not()) pages.makeCorrectOrdering(firstSection).let { it[it.size / 2] } else 0
+        return if (isRightOrder.not())
+            pages.makeCorrectOrdering(firstSection).let { it[it.size / 2] }
+        else 0
     }
 
     fun part2() =

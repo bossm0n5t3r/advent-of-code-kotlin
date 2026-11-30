@@ -1,20 +1,21 @@
 package aoc2024
 
-import utils.solve
 import java.util.LinkedList
 import java.util.Queue
+import utils.solve
 
-/**
- * --- Day 10: Hoof It ---
- */
+/** --- Day 10: Hoof It --- */
 object Day10 {
-    private fun List<String>.toGrid() = this.map { line -> line.map { if (it == '.') -1 else it - '0' } }
+    private fun List<String>.toGrid() =
+        this.map { line -> line.map { if (it == '.') -1 else it - '0' } }
 
     private val diff = listOf(0, 0, 1, -1).zip(listOf(1, -1, 0, 0))
 
-    private operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>) = this.first + other.first to this.second + other.second
+    private operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>) =
+        this.first + other.first to this.second + other.second
 
-    private operator fun List<List<Int>>.contains(p: Pair<Int, Int>) = p.first in indices && p.second in this[0].indices
+    private operator fun List<List<Int>>.contains(p: Pair<Int, Int>) =
+        p.first in indices && p.second in this[0].indices
 
     private fun bfs(
         grid: List<List<Int>>,
@@ -35,7 +36,11 @@ object Day10 {
             for (i in 0 until 4) {
                 val next = point + diff[i]
                 val (nr, nc) = next
-                if (next !in grid || grid[nr][nc] != position + 1 || visited.contains(next to position + 1)) {
+                if (
+                    next !in grid ||
+                        grid[nr][nc] != position + 1 ||
+                        visited.contains(next to position + 1)
+                ) {
                     continue
                 }
                 if (checkDuplicate) {

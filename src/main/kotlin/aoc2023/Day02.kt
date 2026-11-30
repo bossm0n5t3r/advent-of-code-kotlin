@@ -3,9 +3,7 @@ package aoc2023
 import utils.getInputFile
 import utils.verify
 
-/**
- * --- Day 2: Cube Conundrum ---
- */
+/** --- Day 2: Cube Conundrum --- */
 fun main() {
     fun part1(
         redCubes: Int,
@@ -34,10 +32,9 @@ fun main() {
                 .drop(1)
                 .groupBy { it.last() }
                 .map { (_, values) ->
-                    values
-                        .maxOfOrNull { it.first().toInt() }
-                        ?: 1
-                }.let {
+                    values.maxOfOrNull { it.first().toInt() } ?: 1
+                }
+                .let {
                     it.reduce { acc, i -> acc * i }
                 }
         }

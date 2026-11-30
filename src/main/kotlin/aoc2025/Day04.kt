@@ -17,7 +17,8 @@ object Day04 : Problem<Int> {
             1 to 1,
         )
 
-    private fun List<String>.toGrid(): Array<CharArray> = this.map { it.toCharArray() }.toTypedArray()
+    private fun List<String>.toGrid(): Array<CharArray> =
+        this.map { it.toCharArray() }.toTypedArray()
 
     private fun Array<CharArray>.canBeAccessedByAForklift(
         r: Int,

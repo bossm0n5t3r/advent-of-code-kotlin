@@ -1,12 +1,10 @@
 package aoc2024
 
-import utils.solve
 import kotlin.math.abs
 import kotlin.math.roundToLong
+import utils.solve
 
-/**
- * --- Day 13: Claw Contraption ---
- */
+/** --- Day 13: Claw Contraption --- */
 object Day13 {
     private val NUMBER_REGEX = Regex("\\d+")
 
@@ -33,7 +31,8 @@ object Day13 {
                 intArrayOf(buttonAX, buttonBX),
                 intArrayOf(buttonAY, buttonBY),
             )
-        val resultMatrix = buttonMatrix.inverse().product(this[2].parseNumbers().map { it.toDouble() + plus })
+        val resultMatrix =
+            buttonMatrix.inverse().product(this[2].parseNumbers().map { it.toDouble() + plus })
         if (resultMatrix.any { it < 0 }) return 0L
         if (resultMatrix.any { abs(it - it.roundToLong()) > 10e-3 }) return 0L
         return resultMatrix.first().roundToLong() * 3 + resultMatrix.last().roundToLong()
@@ -53,7 +52,8 @@ object Day13 {
             this[1][0] * vector[0] + this[1][1] * vector[1],
         )
 
-    private fun String.parseNumbers(): List<Int> = NUMBER_REGEX.findAll(this).map { it.value.toInt() }.toList()
+    private fun String.parseNumbers(): List<Int> =
+        NUMBER_REGEX.findAll(this).map { it.value.toInt() }.toList()
 
     fun part1() =
         solve(2024) { lines ->

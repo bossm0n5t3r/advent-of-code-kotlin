@@ -7,8 +7,7 @@ import utils.solve
 object Day06 : Problem<Long> {
     private enum class Op {
         PLUS,
-        MUL,
-        ;
+        MUL;
 
         fun apply(
             a: Long,

@@ -2,9 +2,7 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 3: Mull It Over ---
- */
+/** --- Day 3: Mull It Over --- */
 object Day03 {
     private const val MUL = "mul"
     private const val MUL_PATTERN = "$MUL\\([0-9]{1,3},[0-9]{1,3}\\)"
@@ -16,8 +14,7 @@ object Day03 {
 
     fun part1() =
         solve(2024) { lines ->
-            MUL_REGEX
-                .findAll(lines.joinToString(""))
+            MUL_REGEX.findAll(lines.joinToString(""))
                 .asIterable()
                 .map { it.value }
                 .toList()
@@ -25,16 +22,13 @@ object Day03 {
         }
 
     private fun String.calculate(): Long =
-        this
-            .substringAfter("$MUL(")
-            .substringBefore(")")
-            .split(",")
-            .fold(1) { acc, value -> acc * value.toLong() }
+        this.substringAfter("$MUL(").substringBefore(")").split(",").fold(1) { acc, value ->
+            acc * value.toLong()
+        }
 
     fun part2() =
         solve(2024) { lines ->
-            DO_OR_DONT_OR_MUL_REGEX
-                .findAll(lines.joinToString(""))
+            DO_OR_DONT_OR_MUL_REGEX.findAll(lines.joinToString(""))
                 .map { it.value }
                 .toList()
                 .let { matchResultList ->

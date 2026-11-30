@@ -2,9 +2,7 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 9: Disk Fragmenter ---
- */
+/** --- Day 9: Disk Fragmenter --- */
 object Day09 {
     private fun String.toDisk(): Pair<MutableList<MutableList<Int>>, MutableList<Int>> {
         val result = MutableList(this.sumOf { it - '0' }) { -1 }
@@ -72,7 +70,9 @@ object Day09 {
                 while (end - endCount >= 0 && numbers[end - endCount] == lastIdNumber) {
                     endCount++
                 }
-                val targetEmptyIndexListIndex = emptyIndexList.indexOfFirst { it.size >= endCount && it.first() <= end }
+                val targetEmptyIndexListIndex = emptyIndexList.indexOfFirst {
+                    it.size >= endCount && it.first() <= end
+                }
                 if (targetEmptyIndexListIndex == -1) {
                     lastIdNumber--
                     end -= endCount

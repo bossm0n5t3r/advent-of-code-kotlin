@@ -3,9 +3,7 @@ package aoc2022
 import utils.readInputForEachLine
 import utils.verify
 
-/**
- * --- Day 7: No Space Left On Device ---
- */
+/** --- Day 7: No Space Left On Device --- */
 fun main() {
     data class File(
         val name: String,
@@ -16,45 +14,46 @@ fun main() {
         val dirs = mutableMapOf<String, MutableSet<File>>()
         var curDir = "/"
         dirs[curDir] = mutableSetOf()
-        "2022/Day07.txt".readInputForEachLine { line ->
-            val splitLine = line.split(" ")
-            if (splitLine.first() == "$") {
-                val cmd = splitLine[1]
-                if (cmd == "cd") {
-                    val targetDir = splitLine[2]
-                    if (targetDir == "..") {
-                        curDir = curDir.split("/").dropLast(1).joinToString("/")
-                    } else if (targetDir != "/") {
-                        curDir =
-                            if (curDir != "/") {
-                                "$curDir/$targetDir"
-                            } else {
-                                "$curDir$targetDir"
-                            }
-                        dirs[curDir] = mutableSetOf()
+        "2022/Day07.txt"
+            .readInputForEachLine { line ->
+                val splitLine = line.split(" ")
+                if (splitLine.first() == "$") {
+                    val cmd = splitLine[1]
+                    if (cmd == "cd") {
+                        val targetDir = splitLine[2]
+                        if (targetDir == "..") {
+                            curDir = curDir.split("/").dropLast(1).joinToString("/")
+                        } else if (targetDir != "/") {
+                            curDir =
+                                if (curDir != "/") {
+                                    "$curDir/$targetDir"
+                                } else {
+                                    "$curDir$targetDir"
+                                }
+                            dirs[curDir] = mutableSetOf()
+                        }
                     }
-                }
-            } else if (splitLine.first() == "dir") {
-                val targetDir = splitLine[1]
-                val newDir =
-                    if (curDir != "/") {
-                        "$curDir/$targetDir"
-                    } else {
-                        "$curDir$targetDir"
-                    }
-                dirs[newDir] = mutableSetOf()
-            } else {
-                val newFile = File(splitLine.last(), splitLine[0].toLong())
-                var tmpDir = curDir
-                while (tmpDir.isNotBlank()) {
-                    dirs[tmpDir]?.add(newFile)
-                    tmpDir = tmpDir.split("/").dropLast(1).joinToString("/")
-                    if (tmpDir.isBlank()) {
-                        dirs["/"]?.add(newFile)
+                } else if (splitLine.first() == "dir") {
+                    val targetDir = splitLine[1]
+                    val newDir =
+                        if (curDir != "/") {
+                            "$curDir/$targetDir"
+                        } else {
+                            "$curDir$targetDir"
+                        }
+                    dirs[newDir] = mutableSetOf()
+                } else {
+                    val newFile = File(splitLine.last(), splitLine[0].toLong())
+                    var tmpDir = curDir
+                    while (tmpDir.isNotBlank()) {
+                        dirs[tmpDir]?.add(newFile)
+                        tmpDir = tmpDir.split("/").dropLast(1).joinToString("/")
+                        if (tmpDir.isBlank()) {
+                            dirs["/"]?.add(newFile)
+                        }
                     }
                 }
             }
-        }
         return dirs
     }
 
@@ -72,10 +71,9 @@ fun main() {
 
     fun part2(): Long {
         val dirs = getDirsWithFiles()
-        val dirToTotalSize =
-            dirs.mapValues { (_, value) ->
-                value.sumOf { it.size }
-            }
+        val dirToTotalSize = dirs.mapValues { (_, value) ->
+            value.sumOf { it.size }
+        }
         val totalAmountOfUsedSpace = dirToTotalSize["/"] ?: error("NOT FOUND /")
         val unusedSpace = 70000000L - totalAmountOfUsedSpace
         val needMoreSpace = 30000000L - unusedSpace
@@ -86,7 +84,8 @@ fun main() {
                 } else {
                     null
                 }
-            }.minOrNull() ?: error("NOT FOUND ANSWER")
+            }
+            .minOrNull() ?: error("NOT FOUND ANSWER")
     }
 
     (part1() to 1555642L).verify()

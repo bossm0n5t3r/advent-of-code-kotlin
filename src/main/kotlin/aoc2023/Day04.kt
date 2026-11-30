@@ -1,19 +1,13 @@
 package aoc2023
 
+import java.math.BigInteger
 import utils.getInputFile
 import utils.verify
-import java.math.BigInteger
 
-/**
- * --- Day 4: Scratchcards ---
- */
+/** --- Day 4: Scratchcards --- */
 fun main() {
     fun String.toSet() =
-        this
-            .split(" ")
-            .filter { it.isNotBlank() }
-            .map { it.trim().toInt() }
-            .toSet()
+        this.split(" ").filter { it.isNotBlank() }.map { it.trim().toInt() }.toSet()
 
     fun part1(): Long =
         getInputFile().readLines().sumOf { line ->
@@ -21,16 +15,13 @@ fun main() {
                 .split(":", "|")
                 .drop(1)
                 .let { (winningNumbers, numbers) ->
-                    winningNumbers
-                        .toSet()
-                        .intersect(numbers.toSet())
-                        .size
-                }.let { size ->
-                    (size - 1)
-                        .takeIf { it >= 0 }
-                        ?.let { BigInteger.valueOf(2).pow(it) }
+                    winningNumbers.toSet().intersect(numbers.toSet()).size
+                }
+                .let { size ->
+                    (size - 1).takeIf { it >= 0 }?.let { BigInteger.valueOf(2).pow(it) }
                         ?: BigInteger.ZERO
-                }.toLong()
+                }
+                .toLong()
         }
 
     fun part2(): Int {
@@ -44,11 +35,9 @@ fun main() {
                 .split(":", "|")
                 .drop(1)
                 .let { (winningNumbers, numbers) ->
-                    winningNumbers
-                        .toSet()
-                        .intersect(numbers.toSet())
-                        .size
-                }.let {
+                    winningNumbers.toSet().intersect(numbers.toSet()).size
+                }
+                .let {
                     for (i in 1..it) {
                         result[cardIndex + i] = result.getOrDefault(cardIndex + i, 0) + currentCards
                     }

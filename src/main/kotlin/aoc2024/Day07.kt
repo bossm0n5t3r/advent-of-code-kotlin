@@ -2,9 +2,7 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 7: Bridge Repair ---
- */
+/** --- Day 7: Bridge Repair --- */
 object Day07 {
     private fun dfs(
         candidates: List<Long>,
@@ -20,7 +18,9 @@ object Day07 {
         return maxOf(
             dfs(candidates, expectResult, cur + candidate, idx + 1, includeConcat),
             dfs(candidates, expectResult, cur * candidate, idx + 1, includeConcat),
-            if (includeConcat) dfs(candidates, expectResult, "$cur$candidate".toLong(), idx + 1, true) else 0,
+            if (includeConcat)
+                dfs(candidates, expectResult, "$cur$candidate".toLong(), idx + 1, true)
+            else 0,
         )
     }
 

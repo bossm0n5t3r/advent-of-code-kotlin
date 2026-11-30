@@ -3,9 +3,7 @@ package aoc2022
 import utils.asInputStream
 import utils.verify
 
-/**
- * --- Day 13: Distress Signal ---
- */
+/** --- Day 13: Distress Signal --- */
 fun main() {
     val lines = "2022/Day13.txt".asInputStream().bufferedReader().readLines()
 
@@ -103,7 +101,8 @@ fun main() {
                 } else {
                     0
                 }
-            }.sum()
+            }
+            .sum()
 
     fun part2(): Int {
         val packets = mutableListOf<List<Any>>()
@@ -121,7 +120,8 @@ fun main() {
             packets
                 .sortedWith { ls1: List<Any>, ls2: List<Any> ->
                     if (ls1 == ls2) 0 else compare(ls2, ls1)
-                }.toMutableList()
+                }
+                .toMutableList()
 
         return (sortedPackets.indexOf(div1) + 2) * (sortedPackets.indexOf(div2) + 2)
     }

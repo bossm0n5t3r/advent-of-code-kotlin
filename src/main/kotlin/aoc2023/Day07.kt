@@ -3,9 +3,7 @@ package aoc2023
 import utils.solve
 import utils.verify
 
-/**
- * --- Day 7: Camel Cards ---
- */
+/** --- Day 7: Camel Cards --- */
 fun main() {
     data class Card(
         val hand: String,
@@ -38,16 +36,20 @@ fun main() {
             // - 6: Five of a kind, where all five cards have the same label: AAAAA
             6 to labels
         } else if (keys.size == 2) {
-            // - 5: Four of a kind, where four cards have the same label and one card has a different label: AA8AA
-            // - 4: Full house, where three cards have the same label, and the remaining two cards share a different label: 23332
+            // - 5: Four of a kind, where four cards have the same label and one card has a
+            // different label: AA8AA
+            // - 4: Full house, where three cards have the same label, and the remaining two cards
+            // share a different label: 23332
             if (maxCardSize == 4) {
                 5 to labels
             } else {
                 4 to labels
             }
         } else if (keys.size == 3) {
-            // - 3: Three of a kind, where three cards have the same label, and the remaining two cards are each different from any other card in the hand: TTT98
-            // - 2: Two pair, where two cards share one label, two other cards share a second label, and the remaining card has a third label: 23432
+            // - 3: Three of a kind, where three cards have the same label, and the remaining two
+            // cards are each different from any other card in the hand: TTT98
+            // - 2: Two pair, where two cards share one label, two other cards share a second label,
+            // and the remaining card has a third label: 23432
             if (maxCardSize == 3) {
                 3 to labels
             } else {
@@ -86,15 +88,17 @@ fun main() {
         }
 
         return solve(2023) { lines ->
-            lines.map { line ->
-                line.split(" ").let {
-                    Card(it.first(), it.last().toInt(), ::stringToTypeAndLabels)
+                lines.map { line ->
+                    line.split(" ").let {
+                        Card(it.first(), it.last().toInt(), ::stringToTypeAndLabels)
+                    }
                 }
             }
-        }.sortedWith(cardComparator)
+            .sortedWith(cardComparator)
             .mapIndexed { index, card ->
                 card.bid * (index + 1)
-            }.sum()
+            }
+            .sum()
     }
 
     fun part2(): Int {
@@ -125,12 +129,16 @@ fun main() {
                         .toList()
                         .map {
                             it to (charToCharList[it]?.size ?: 0)
-                        }.sortedWith(compareByDescending<Pair<Char, Int>> { it.second }.thenBy { cardRank[it.first] })
+                        }
+                        .sortedWith(
+                            compareByDescending<Pair<Char, Int>> { it.second }
+                                .thenBy { cardRank[it.first] },
+                        )
                         .first()
                         .first
                 charToCharList[maxKeyWithoutJ] =
                     charToCharList.getOrDefault(maxKeyWithoutJ, emptyList()) +
-                    charToCharList.getOrDefault('J', emptyList())
+                        charToCharList.getOrDefault('J', emptyList())
 
                 charToCharList.remove('J')
             }
@@ -146,15 +154,17 @@ fun main() {
         }
 
         return solve(2023) { lines ->
-            lines.map { line ->
-                line.split(" ").let {
-                    Card(it.first(), it.last().toInt(), ::stringToTypeAndLabels)
+                lines.map { line ->
+                    line.split(" ").let {
+                        Card(it.first(), it.last().toInt(), ::stringToTypeAndLabels)
+                    }
                 }
             }
-        }.sortedWith(cardComparator)
+            .sortedWith(cardComparator)
             .mapIndexed { index, card ->
                 card.bid * (index + 1)
-            }.sum()
+            }
+            .sum()
     }
 
     (part1() to 250058342).verify()

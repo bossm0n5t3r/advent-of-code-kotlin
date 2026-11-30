@@ -1,12 +1,10 @@
 package aoc2023
 
+import java.util.Stack
 import utils.solve
 import utils.verify
-import java.util.Stack
 
-/**
- * --- Day 9: Mirage Maintenance ---
- */
+/** --- Day 9: Mirage Maintenance --- */
 fun main() {
     fun part1(): Int =
         solve(2023) { lines ->

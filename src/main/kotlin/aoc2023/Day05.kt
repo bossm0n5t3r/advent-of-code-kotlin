@@ -3,9 +3,7 @@ package aoc2023
 import utils.solve
 import utils.verify
 
-/**
- * --- Day 5: If You Give A Seed A Fertilizer ---
- */
+/** --- Day 5: If You Give A Seed A Fertilizer --- */
 fun main() {
     val whitespace = " "
     val newLine = "\n"
@@ -15,41 +13,34 @@ fun main() {
         val sourceRangeStart: Long,
         val rangeLength: Long,
     ) {
-        fun contains(target: Long) = sourceRangeStart <= target && target < sourceRangeStart + rangeLength
+        fun contains(target: Long) =
+            sourceRangeStart <= target && target < sourceRangeStart + rangeLength
 
         fun toDestination(source: Long): Long = source - sourceRangeStart + destinationRangeStart
     }
 
     fun List<String>.toMappingsList() =
-        this
-            .drop(2)
-            .joinToString(newLine)
-            .split("$newLine$newLine")
-            .map { section ->
-                section.lines().drop(1).map { line ->
-                    line.split(whitespace).map { it.toLong() }.let { (dest, src, length) ->
+        this.drop(2).joinToString(newLine).split("$newLine$newLine").map { section ->
+            section.lines().drop(1).map { line ->
+                line
+                    .split(whitespace)
+                    .map { it.toLong() }
+                    .let { (dest, src, length) ->
                         Mapping(dest, src, length)
                     }
-                }
             }
+        }
 
     fun part1() =
         solve(2023) { lines ->
             val seeds =
-                lines
-                    .first()
-                    .substringAfter(whitespace)
-                    .split(whitespace)
-                    .map { it.toLong() }
+                lines.first().substringAfter(whitespace).split(whitespace).map { it.toLong() }
 
             val mappingsList = lines.toMappingsList()
 
             seeds.minOf { seed ->
                 mappingsList.fold(seed) { acc, mappings ->
-                    mappings
-                        .firstOrNull { it.contains(acc) }
-                        ?.toDestination(acc)
-                        ?: acc
+                    mappings.firstOrNull { it.contains(acc) }?.toDestination(acc) ?: acc
                 }
             }
         }
@@ -79,18 +70,19 @@ fun main() {
                     mappingsList.fold(listOf(seed.seedRange)) { acc, mappings ->
                         acc.flatMap {
                             mappings.mapNotNull { (dest, src, range) ->
-                                (maxOf(src, it.first) to minOf(src + range, it.last))
-                                    .let { (start, end) ->
-                                        if (start <= end) {
-                                            (dest - src).let { (start + it)..(end + it) }
-                                        } else {
-                                            null
-                                        }
+                                (maxOf(src, it.first) to minOf(src + range, it.last)).let {
+                                    (start, end) ->
+                                    if (start <= end) {
+                                        (dest - src).let { (start + it)..(end + it) }
+                                    } else {
+                                        null
                                     }
+                                }
                             }
                         }
                     }
-                }.minOf { it.first }
+                }
+                .minOf { it.first }
         }
 
     (part1() to 51752125L).verify()

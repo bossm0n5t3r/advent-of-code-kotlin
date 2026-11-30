@@ -1,13 +1,11 @@
 package aoc2022
 
-import utils.asInputStream
-import utils.verify
 import java.math.BigInteger
 import java.util.LinkedList
+import utils.asInputStream
+import utils.verify
 
-/**
- * --- Day 11: Monkey in the Middle ---
- */
+/** --- Day 11: Monkey in the Middle --- */
 fun main() {
     val lines = "2022/Day11.txt".asInputStream().bufferedReader().readLines()
 
@@ -69,41 +67,15 @@ fun main() {
     }
 
     fun List<String>.toMonkey(): Monkey {
-        val idx =
-            this
-                .first()
-                .substringAfter("Monkey ")
-                .dropLast(1)
-                .trim()
-                .toInt()
+        val idx = this.first().substringAfter("Monkey ").dropLast(1).trim().toInt()
         val items =
-            this[1]
-                .substringAfter("Starting items:")
-                .trim()
-                .split(", ")
-                .map { it.trim().toLong().toBigInteger() }
+            this[1].substringAfter("Starting items:").trim().split(", ").map {
+                it.trim().toLong().toBigInteger()
+            }
         val operation = parseOperationFrom(this[2])
-        val divisor =
-            this[3]
-                .substringAfter("Test:")
-                .trim()
-                .split(" ")
-                .last()
-                .toLong()
-        val ifTrue =
-            this[4]
-                .substringAfter("If true:")
-                .trim()
-                .split(" ")
-                .last()
-                .toInt()
-        val ifFalse =
-            this[5]
-                .substringAfter("If false:")
-                .trim()
-                .split(" ")
-                .last()
-                .toInt()
+        val divisor = this[3].substringAfter("Test:").trim().split(" ").last().toLong()
+        val ifTrue = this[4].substringAfter("If true:").trim().split(" ").last().toInt()
+        val ifFalse = this[5].substringAfter("If false:").trim().split(" ").last().toInt()
         return Monkey(idx, LinkedList(items), operation, divisor, ifTrue, ifFalse)
     }
 
@@ -120,10 +92,7 @@ fun main() {
 
     fun part1(): Long {
         val monkeys = lines.chunked(7).map { it.toMonkey() }
-        val modulo =
-            monkeys
-                .map { it.divisor }
-                .reduce { acc, i -> acc * i }
+        val modulo = monkeys.map { it.divisor }.reduce { acc, i -> acc * i }
         inspectItems(monkeys, modulo)
         return monkeys
             .map { it.inspectTimes }
@@ -134,10 +103,7 @@ fun main() {
 
     fun part2(): Long {
         val monkeys = lines.chunked(7).map { it.toMonkey() }
-        val modulo =
-            monkeys
-                .map { it.divisor }
-                .reduce { acc, i -> acc * i }
+        val modulo = monkeys.map { it.divisor }.reduce { acc, i -> acc * i }
         inspectItems(monkeys, modulo, 10000, false)
         return monkeys
             .map { it.inspectTimes }

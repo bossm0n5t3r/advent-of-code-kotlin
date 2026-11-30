@@ -2,9 +2,7 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 6: Guard Gallivant ---
- */
+/** --- Day 6: Guard Gallivant --- */
 object Day06 {
     private fun List<String>.toGrid() = this.map { it.toCharArray() }.toTypedArray()
 
@@ -20,7 +18,8 @@ object Day06 {
         error("No start found")
     }
 
-    private operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>) = this.first + other.first to this.second + other.second
+    private operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>) =
+        this.first + other.first to this.second + other.second
 
     private fun Pair<Int, Int>.next(direction: Int): Pair<Int, Int> = this + diff[direction]
 
@@ -64,7 +63,9 @@ object Day06 {
             val candidates = justWalk(grid, startPoint).map { it.first }.toSet()
             (candidates - startPoint).count { obstruction ->
                 grid[obstruction.first][obstruction.second] = '#'
-                justWalk(grid, startPoint, true).isEmpty().also { grid[obstruction.first][obstruction.second] = '.' }
+                justWalk(grid, startPoint, true).isEmpty().also {
+                    grid[obstruction.first][obstruction.second] = '.'
+                }
             }
         }
 }

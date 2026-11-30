@@ -6,8 +6,7 @@ enum class Direction {
     NORTH,
     EAST,
     SOUTH,
-    WEST,
-    ;
+    WEST;
 
     fun reverse() =
         when (this) {

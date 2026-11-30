@@ -2,9 +2,7 @@ package aoc2022
 
 import utils.solve
 
-/**
- * --- Day 1: Calorie Counting ---
- */
+/** --- Day 1: Calorie Counting --- */
 object Day01 {
     fun part1(): Long =
         solve(2022) { lines ->

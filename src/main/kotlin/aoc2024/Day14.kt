@@ -2,9 +2,7 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 14: Restroom Redoubt ---
- */
+/** --- Day 14: Restroom Redoubt --- */
 object Day14 {
     private const val MAX_ROW = 103
     private const val MID_ROW = MAX_ROW / 2

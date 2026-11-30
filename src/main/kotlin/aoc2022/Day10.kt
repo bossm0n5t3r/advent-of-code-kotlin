@@ -3,9 +3,7 @@ package aoc2022
 import utils.asInputStream
 import utils.verify
 
-/**
- * --- Day 10: Cathode-Ray Tube ---
- */
+/** --- Day 10: Cathode-Ray Tube --- */
 fun main() {
     val lines = "2022/Day10.txt".asInputStream().bufferedReader().readLines()
 
@@ -15,6 +13,7 @@ fun main() {
         private var spritePosition = registerX until registerX + 3
         var totalSignalStrength = 0
             protected set
+
         val crt = mutableListOf<String>()
         var tmpCrtLine = ""
 

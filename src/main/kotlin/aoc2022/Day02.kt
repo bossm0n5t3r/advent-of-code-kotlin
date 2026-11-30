@@ -5,10 +5,9 @@ import utils.solve
 /**
  * --- Day 2: Rock Paper Scissors ---
  *
- * The score for a single round is the score for the shape you selected
- * (1 for Rock, 2 for Paper, and 3 for Scissors)
- * plus the score for the outcome of the round
- * (0 if you lost, 3 if the round was a draw, and 6 if you won).
+ * The score for a single round is the score for the shape you selected (1 for Rock, 2 for Paper,
+ * and 3 for Scissors) plus the score for the outcome of the round (0 if you lost, 3 if the round
+ * was a draw, and 6 if you won).
  */
 object Day02 {
     fun part1(): Long =
@@ -62,7 +61,9 @@ object Day02 {
             var totalScores = 0L
             lines.forEach {
                 val (opponentHandKey, scoreKey) = it.split(" ")
-                val opponentHand = rockPaperScissors[opponentHandKey] ?: error("NOT FOUND HANDS : $opponentHandKey")
+                val opponentHand =
+                    rockPaperScissors[opponentHandKey]
+                        ?: error("NOT FOUND HANDS : $opponentHandKey")
                 val score = scores[scoreKey] ?: error("NOT FOUND SCORES - scoreKey: $scoreKey")
 
                 val refinedScore = (score / 3 + 2) % 3

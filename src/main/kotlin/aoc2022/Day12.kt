@@ -1,13 +1,11 @@
 package aoc2022
 
-import utils.asInputStream
-import utils.verify
 import java.util.LinkedList
 import java.util.Queue
+import utils.asInputStream
+import utils.verify
 
-/**
- * --- Day 12: Hill Climbing Algorithm ---
- */
+/** --- Day 12: Hill Climbing Algorithm --- */
 fun main() {
     val lines = "2022/Day12.txt".asInputStream().bufferedReader().readLines()
 
@@ -27,21 +25,20 @@ fun main() {
         val heightmap =
             lines
                 .mapIndexed { r, s ->
-                    s
-                        .toCharArray()
-                        .also {
-                            it.forEachIndexed { c, element ->
-                                when (element) {
-                                    'E' -> endLocations.add(Location(r to c))
-                                    else -> {
-                                        if (startPositions.contains(element)) {
-                                            startLocations.add(Location(r to c))
-                                        }
+                    s.toCharArray().also {
+                        it.forEachIndexed { c, element ->
+                            when (element) {
+                                'E' -> endLocations.add(Location(r to c))
+                                else -> {
+                                    if (startPositions.contains(element)) {
+                                        startLocations.add(Location(r to c))
                                     }
                                 }
                             }
                         }
-                }.toTypedArray()
+                    }
+                }
+                .toTypedArray()
         return Triple(heightmap, startLocations, endLocations)
     }
 

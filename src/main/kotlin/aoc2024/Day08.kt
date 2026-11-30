@@ -2,17 +2,18 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 8: Resonant Collinearity ---
- */
+/** --- Day 8: Resonant Collinearity --- */
 object Day08 {
     private fun List<String>.toGrid() = this.map { it.toCharArray() }.toTypedArray()
 
-    private operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>) = first + other.first to second + other.second
+    private operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>) =
+        first + other.first to second + other.second
 
-    private operator fun Pair<Int, Int>.minus(other: Pair<Int, Int>) = first - other.first to second - other.second
+    private operator fun Pair<Int, Int>.minus(other: Pair<Int, Int>) =
+        first - other.first to second - other.second
 
-    private operator fun Array<CharArray>.contains(p: Pair<Int, Int>) = p.first in indices && p.second in this[0].indices
+    private operator fun Array<CharArray>.contains(p: Pair<Int, Int>) =
+        p.first in indices && p.second in this[0].indices
 
     private fun Array<CharArray>.getAntennaMap() =
         mutableMapOf<Char, MutableSet<Pair<Int, Int>>>().also { antennaMap ->

@@ -17,7 +17,8 @@ object Day01 : Problem<Int> {
                 .runningFold(50) { acc, line ->
                     val (sign, distance) = line.toSignAndDistance()
                     ((acc + sign * distance) % 100 + 100) % 100
-                }.count { it == 0 }
+                }
+                .count { it == 0 }
         }
 
     override fun part2() =

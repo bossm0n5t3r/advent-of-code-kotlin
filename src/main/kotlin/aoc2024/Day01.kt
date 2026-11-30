@@ -1,26 +1,19 @@
 package aoc2024
 
-import utils.solve
 import kotlin.math.abs
+import utils.solve
 
-/**
- * --- Day 1: Historian Hysteria ---
- */
+/** --- Day 1: Historian Hysteria --- */
 object Day01 {
     fun part1() =
         solve(2024) { lines ->
             val (left, right) =
                 lines
                     .map { line ->
-                        line
-                            .split(Regex("\\s+"))
-                            .map { it.toInt() }
-                            .let { it.first() to it.last() }
-                    }.unzip()
-            left
-                .sorted()
-                .zip(right.sorted())
-                .sumOf { abs(it.first - it.second) }
+                        line.split(Regex("\\s+")).map { it.toInt() }.let { it.first() to it.last() }
+                    }
+                    .unzip()
+            left.sorted().zip(right.sorted()).sumOf { abs(it.first - it.second) }
         }
 
     fun part2() =
@@ -32,7 +25,8 @@ object Day01 {
                             .split(Regex("\\s+"))
                             .map { it.toLong() }
                             .let { it.first() to it.last() }
-                    }.unzip()
+                    }
+                    .unzip()
 
             val frequencies = right.groupingBy { it }.eachCount()
 

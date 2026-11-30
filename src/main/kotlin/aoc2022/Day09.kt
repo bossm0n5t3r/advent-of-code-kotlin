@@ -3,9 +3,7 @@ package aoc2022
 import utils.readInputForEachLine
 import utils.verify
 
-/**
- * --- Day 9: Rope Bridge ---
- */
+/** --- Day 9: Rope Bridge --- */
 fun main() {
     data class Rope(
         private val size: Int = 2,
@@ -98,8 +96,8 @@ fun main() {
                 }
 
                 /**
-                 * Otherwise, if the head and tail aren't touching and aren't in the same row or column,
-                 * the tail always moves one step diagonally to keep up:
+                 * Otherwise, if the head and tail aren't touching and aren't in the same row or
+                 * column, the tail always moves one step diagonally to keep up:
                  */
                 else -> {
                     if (hr > tr && hc > tc) {
@@ -118,19 +116,21 @@ fun main() {
 
     fun part1(): Int {
         val rope = Rope()
-        "2022/Day09.txt".readInputForEachLine {
-            val (dir, dist) = it.split(" ")
-            rope.move(dir = dir.first(), dist = dist.toInt())
-        }
+        "2022/Day09.txt"
+            .readInputForEachLine {
+                val (dir, dist) = it.split(" ")
+                rope.move(dir = dir.first(), dist = dist.toInt())
+            }
         return rope.lastKnotVisited.size
     }
 
     fun part2(): Int {
         val rope = Rope(size = 10)
-        "2022/Day09.txt".readInputForEachLine {
-            val (dir, dist) = it.split(" ")
-            rope.move(dir = dir.first(), dist = dist.toInt())
-        }
+        "2022/Day09.txt"
+            .readInputForEachLine {
+                val (dir, dist) = it.split(" ")
+                rope.move(dir = dir.first(), dist = dist.toInt())
+            }
         return rope.lastKnotVisited.size
     }
 

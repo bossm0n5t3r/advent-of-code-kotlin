@@ -2,9 +2,7 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 11: Plutonian Pebbles ---
- */
+/** --- Day 11: Plutonian Pebbles --- */
 object Day11 {
     private fun Long.splitInTwo(): List<Long> {
         val whole = toString()

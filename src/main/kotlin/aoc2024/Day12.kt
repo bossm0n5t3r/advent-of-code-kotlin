@@ -2,13 +2,17 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 12: Garden Groups ---
- */
+/** --- Day 12: Garden Groups --- */
 object Day12 {
-    private enum class Dir { U, R, D, L }
+    private enum class Dir {
+        U,
+        R,
+        D,
+        L,
+    }
 
-    private operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>) = this.first + other.first to this.second + other.second
+    private operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>) =
+        this.first + other.first to this.second + other.second
 
     private fun Pair<Int, Int>.neighbours() =
         listOf(
@@ -28,10 +32,13 @@ object Day12 {
                         while (queue.isNotEmpty()) {
                             val element = queue.removeFirst()
                             add(element)
-                            element.neighbours().filter { (pos, _) -> pos in toGo }.forEach { (pos, _) ->
-                                toGo.remove(pos)
-                                queue.add(pos)
-                            }
+                            element
+                                .neighbours()
+                                .filter { (pos, _) -> pos in toGo }
+                                .forEach { (pos, _) ->
+                                    toGo.remove(pos)
+                                    queue.add(pos)
+                                }
                         }
                     },
                 )
@@ -39,13 +46,17 @@ object Day12 {
         }
 
     private fun List<String>.asRegions(): Collection<List<Pair<Int, Int>>> =
-        flatMapIndexed { row, line -> line.indices.map { col -> row to col } }
-            .groupBy { (r, c) -> this[r][c] }
-            .values
-            .flatMap { it.continuous() }
+        flatMapIndexed { row, line ->
+            line.indices.map { col -> row to col }
+        }
+        .groupBy { (r, c) -> this[r][c] }
+        .values
+        .flatMap { it.continuous() }
 
-    private fun List<Pair<Int, Int>>.perimeter(): Set<Pair<Pair<Int, Int>, Dir>> =
-        flatMap { it.neighbours().filterNot { (pos, _) -> pos in this } }.toSet()
+    private fun List<Pair<Int, Int>>.perimeter(): Set<Pair<Pair<Int, Int>, Dir>> = flatMap {
+        it.neighbours().filterNot { (pos, _) -> pos in this }
+    }
+        .toSet()
 
     private fun Dir.turnRight(): Pair<Int, Int> =
         when (this) {
@@ -56,7 +67,10 @@ object Day12 {
         }
 
     private fun Set<Pair<Pair<Int, Int>, Dir>>.discounted(): Set<Pair<Pair<Int, Int>, Dir>> =
-        filterNot { (pos, dir) -> (pos + dir.turnRight() to dir) in this }.toSet()
+        filterNot { (pos, dir) ->
+            (pos + dir.turnRight() to dir) in this
+        }
+        .toSet()
 
     fun part1() =
         solve(2024) { lines ->

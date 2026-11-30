@@ -2,9 +2,7 @@ package aoc2024
 
 import utils.solve
 
-/**
- * --- Day 15: Warehouse Woes ---
- */
+/** --- Day 15: Warehouse Woes --- */
 object Day15 {
     private const val FLOOR = '.'
     private const val WALL = '#'
@@ -18,13 +16,14 @@ object Day15 {
     private const val RIGHT = '>'
 
     private fun String.twice() =
-        this
-            .replace("$WALL", "$WALL$WALL")
+        this.replace("$WALL", "$WALL$WALL")
             .replace("$SINGLE_BOX", "$LEFT_BOX$RIGHT_BOX")
             .replace("$FLOOR", "$FLOOR$FLOOR")
             .replace("$ROBOT", "$ROBOT$FLOOR")
 
-    private fun List<String>.toMapAndCommand(twice: Boolean = false): Pair<List<String>, List<String>> {
+    private fun List<String>.toMapAndCommand(
+        twice: Boolean = false,
+    ): Pair<List<String>, List<String>> {
         val map = mutableListOf<String>()
         val commands = mutableListOf<String>()
         var isMap = true
@@ -38,10 +37,11 @@ object Day15 {
         return map to commands
     }
 
-    private fun List<String>.toGrid(): Map<Pair<Int, Int>, Char> =
-        mapIndexed { r, row ->
-            row.mapIndexed { c, x -> (r to c) to x }
-        }.flatten().toMap()
+    private fun List<String>.toGrid(): Map<Pair<Int, Int>, Char> = mapIndexed { r, row ->
+        row.mapIndexed { c, x -> (r to c) to x }
+    }
+        .flatten()
+        .toMap()
 
     private fun Pair<Int, Int>.move(direction: Char): Pair<Int, Int> =
         when (direction) {
@@ -62,13 +62,15 @@ object Day15 {
 
         fun canPush(from: Pair<Int, Int>): Boolean =
             when (val element = map.getValue(from)) {
-                ROBOT, SINGLE_BOX -> {
+                ROBOT,
+                SINGLE_BOX -> {
                     movingPieces += from
                     canPush(from.move(direction))
                 }
                 FLOOR -> true
                 WALL -> false
-                LEFT_BOX, RIGHT_BOX -> {
+                LEFT_BOX,
+                RIGHT_BOX -> {
                     val pushSelf = canPush(from.move(direction))
                     movingPieces += from
                     if (direction == UP || direction == DOWN) {
@@ -104,7 +106,10 @@ object Day15 {
         for (command in commands.joinToString("")) {
             grid = walk(grid, command)
         }
-        return grid.filter { it.value == LEFT_BOX || it.value == SINGLE_BOX }.keys.sumOf { it.getGPSCoordinates() }
+        return grid
+            .filter { it.value == LEFT_BOX || it.value == SINGLE_BOX }
+            .keys
+            .sumOf { it.getGPSCoordinates() }
     }
 
     fun part1() =

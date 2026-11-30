@@ -3,9 +3,7 @@ package aoc2022
 import utils.asInputStream
 import utils.verify
 
-/**
- * --- Day 6: Tuning Trouble ---
- */
+/** --- Day 6: Tuning Trouble --- */
 fun main() {
     fun startOfMessageMarker(marker: Int): Int {
         val dataStreamBuffer = "2022/Day06.txt".asInputStream().bufferedReader().readText()

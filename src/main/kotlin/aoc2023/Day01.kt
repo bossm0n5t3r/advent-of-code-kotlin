@@ -3,15 +3,11 @@ package aoc2023
 import utils.getInputFile
 import utils.verify
 
-/**
- * --- Day 1: Trebuchet?! ---
- */
+/** --- Day 1: Trebuchet?! --- */
 fun main() {
     fun part1(): Int =
         getInputFile().readLines().sumOf { line ->
-            line
-                .filter { it.isDigit() }
-                .let { "${it.first()}${it.last()}".toInt() }
+            line.filter { it.isDigit() }.let { "${it.first()}${it.last()}".toInt() }
         }
 
     fun part2(): Int {

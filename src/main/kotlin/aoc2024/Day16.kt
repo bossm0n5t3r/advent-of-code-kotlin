@@ -1,11 +1,9 @@
 package aoc2024
 
-import utils.solve
 import java.util.PriorityQueue
+import utils.solve
 
-/**
- * --- Day 16: Reindeer Maze ---
- */
+/** --- Day 16: Reindeer Maze --- */
 object Day16 {
     enum class Direction(
         val diff: Pair<Int, Int>,
@@ -13,8 +11,7 @@ object Day16 {
         UP(-1 to 0),
         DOWN(1 to 0),
         LEFT(0 to -1),
-        RIGHT(0 to 1),
-        ;
+        RIGHT(0 to 1);
 
         fun rotateLeft(): Direction =
             when (this) {
@@ -33,18 +30,21 @@ object Day16 {
             }
     }
 
-    private fun List<String>.toGrid(): Map<Pair<Int, Int>, Char> =
-        mapIndexed { r, row ->
-            row.mapIndexed { c, x -> (r to c) to x }
-        }.flatten().toMap()
+    private fun List<String>.toGrid(): Map<Pair<Int, Int>, Char> = mapIndexed { r, row ->
+        row.mapIndexed { c, x -> (r to c) to x }
+    }
+        .flatten()
+        .toMap()
 
     private fun Map<Pair<Int, Int>, Char>.find(target: Char): Pair<Int, Int> =
         entries
             .find {
                 it.value == target
-            }?.key ?: error("Start not found")
+            }
+            ?.key ?: error("Start not found")
 
-    private operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>): Pair<Int, Int> = first + other.first to second + other.second
+    private operator fun Pair<Int, Int>.plus(other: Pair<Int, Int>): Pair<Int, Int> =
+        first + other.first to second + other.second
 
     private data class Tile(
         val position: Pair<Int, Int>,
@@ -71,10 +71,11 @@ object Day16 {
                 visited += (cur to curDirection)
                 priorityQueue +=
                     listOf(
-                        Tile(cur, curDirection.rotateLeft(), step + 1000),
-                        Tile(cur, curDirection.rotateRight(), step + 1000),
-                        Tile(cur + curDirection.diff, curDirection, step + 1),
-                    ).filter { it.positionWithDirection !in visited && grid[it.position] != '#' }
+                            Tile(cur, curDirection.rotateLeft(), step + 1000),
+                            Tile(cur, curDirection.rotateRight(), step + 1000),
+                            Tile(cur + curDirection.diff, curDirection, step + 1),
+                        )
+                        .filter { it.positionWithDirection !in visited && grid[it.position] != '#' }
             }
             error("No path found")
         }
@@ -103,10 +104,26 @@ object Day16 {
                 visited += (cur to curDirection)
                 priorityQueue +=
                     listOf(
-                        Tile(cur, curDirection.rotateLeft(), cost + 1000, steps.toMutableSet().apply { add(cur) }),
-                        Tile(cur, curDirection.rotateRight(), cost + 1000, steps.toMutableSet().apply { add(cur) }),
-                        Tile(cur + curDirection.diff, curDirection, cost + 1, steps.toMutableSet().apply { add(cur) }),
-                    ).filter { it.positionWithDirection !in visited && grid[it.position] != '#' }
+                            Tile(
+                                cur,
+                                curDirection.rotateLeft(),
+                                cost + 1000,
+                                steps.toMutableSet().apply { add(cur) },
+                            ),
+                            Tile(
+                                cur,
+                                curDirection.rotateRight(),
+                                cost + 1000,
+                                steps.toMutableSet().apply { add(cur) },
+                            ),
+                            Tile(
+                                cur + curDirection.diff,
+                                curDirection,
+                                cost + 1,
+                                steps.toMutableSet().apply { add(cur) },
+                            ),
+                        )
+                        .filter { it.positionWithDirection !in visited && grid[it.position] != '#' }
             }
             result.size + 1
         }

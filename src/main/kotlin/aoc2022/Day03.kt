@@ -2,9 +2,7 @@ package aoc2022
 
 import utils.solve
 
-/**
- * --- Day 3: Rucksack Reorganization ---
- */
+/** --- Day 3: Rucksack Reorganization --- */
 object Day03 {
     fun part1(): Long =
         solve(2022) { lines ->
