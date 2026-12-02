@@ -45,11 +45,9 @@ fun getInputFile(year: Int): File {
     requireNotNull(name) { "Not found file name" }
     val day = name.substringBefore(".kt").removePrefix("Day").padStart(2, '0')
     val file = File("$RESOURCE_PATH/aoc$year/Day$day.txt")
-    return if (file.readText().isBlank()) {
-        File("src/main/kotlin/day$day/input1.txt")
-    } else {
-        file
-    }
+    require(file.isFile) { "Input file not found: ${file.path}" }
+    require(file.readText().isNotBlank()) { "Input file is blank: ${file.path}" }
+    return file
 }
 
 fun Map<Pair<Int, Int>, Char>.debug() {
