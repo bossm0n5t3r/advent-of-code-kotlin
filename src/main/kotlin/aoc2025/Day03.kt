@@ -2,9 +2,11 @@ package aoc2025
 
 import utils.Problem
 import utils.runProblem
-import utils.solve
 
 object Day03 : Problem<Long> {
+    override val year = 2025
+    override val day = 3
+
     private fun String.getLargestJoltagePossible(batteries: Int): Long {
         val n = this.length
         require(batteries in 1..n)
@@ -27,15 +29,13 @@ object Day03 : Problem<Long> {
         return stack.take(batteries).joinToString("").toLong()
     }
 
-    override fun part1(): Long =
-        solve(2025) { lines ->
-            lines.sumOf { line -> line.getLargestJoltagePossible(2) }
-        }
+    override fun part1(input: List<String>): Long = input.sumOf { line ->
+        line.getLargestJoltagePossible(2)
+    }
 
-    override fun part2(): Long =
-        solve(2025) { lines ->
-            lines.sumOf { line -> line.getLargestJoltagePossible(12) }
-        }
+    override fun part2(input: List<String>): Long = input.sumOf { line ->
+        line.getLargestJoltagePossible(12)
+    }
 }
 
 fun main() {

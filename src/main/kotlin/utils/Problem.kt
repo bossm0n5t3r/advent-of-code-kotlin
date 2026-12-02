@@ -1,9 +1,12 @@
 package utils
 
 interface Problem<T> {
-    fun part1(): T
+    val year: Int
+    val day: Int
 
-    fun part2(): T
+    fun part1(input: List<String>): T
+
+    fun part2(input: List<String>): T
 }
 
 fun <T> Problem<T>.runProblem(
@@ -13,8 +16,10 @@ fun <T> Problem<T>.runProblem(
     println("=== ${this::class.simpleName} ===")
     println()
 
+    val input = readInput(year, day)
+
     val part1 = runCatching {
-        part1()
+        part1(input)
     }
         .onFailure {
             println("Failed part1(): ${it.message}")
@@ -22,7 +27,7 @@ fun <T> Problem<T>.runProblem(
         }
         .getOrNull()
     val part2 = runCatching {
-        part2()
+        part2(input)
     }
         .onFailure {
             println("Failed part2(): ${it.message}")

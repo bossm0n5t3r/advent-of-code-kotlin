@@ -3,9 +3,11 @@ package aoc2025
 import java.util.TreeMap
 import utils.Problem
 import utils.runProblem
-import utils.solve
 
 object Day05 : Problem<Long> {
+    override val year = 2025
+    override val day = 5
+
     private fun List<String>.toRawRangesAndRawNumbers(): Pair<List<String>, List<String>> =
         this.filter {
                 it.isNotBlank()
@@ -35,24 +37,22 @@ object Day05 : Problem<Long> {
         return treeMap
     }
 
-    override fun part1(): Long =
-        solve(2025) { lines ->
-            val (ranges, numbers) = lines.toRawRangesAndRawNumbers()
-            val treeMap = ranges.toTreeMap()
-            numbers
-                .count { numberString ->
-                    val number = numberString.toLong()
-                    treeMap.headMap(number).any { it.value >= number }
-                }
-                .toLong()
-        }
+    override fun part1(input: List<String>): Long {
+        val (ranges, numbers) = input.toRawRangesAndRawNumbers()
+        val treeMap = ranges.toTreeMap()
+        return numbers
+            .count { numberString ->
+                val number = numberString.toLong()
+                treeMap.headMap(number).any { it.value >= number }
+            }
+            .toLong()
+    }
 
-    override fun part2(): Long =
-        solve(2025) { lines ->
-            val (ranges, _) = lines.toRawRangesAndRawNumbers()
-            val treeMap = ranges.toTreeMap()
-            treeMap.toList().sumOf { it.second - it.first + 1 }
-        }
+    override fun part2(input: List<String>): Long {
+        val (ranges, _) = input.toRawRangesAndRawNumbers()
+        val treeMap = ranges.toTreeMap()
+        return treeMap.toList().sumOf { it.second - it.first + 1 }
+    }
 }
 
 fun main() {

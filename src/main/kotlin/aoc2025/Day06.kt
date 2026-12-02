@@ -2,9 +2,11 @@ package aoc2025
 
 import utils.Problem
 import utils.runProblem
-import utils.solve
 
 object Day06 : Problem<Long> {
+    override val year = 2025
+    override val day = 6
+
     private enum class Op {
         PLUS,
         MUL;
@@ -95,62 +97,60 @@ object Day06 : Problem<Long> {
         return acc
     }
 
-    override fun part1(): Long =
-        solve(2025) { allLines ->
-            val operations = allLines.last()
-            val numbers = allLines.dropLast(1)
+    override fun part1(input: List<String>): Long {
+        val operations = input.last()
+        val numbers = input.dropLast(1)
 
-            require(operations.isNotEmpty() && operations.first() != ' ') {
-                "Expected operations.first() to be an operator (non-space), but was: '${operations.firstOrNull()}'"
-            }
-
-            val accs = Array(numbers.size) { Acc() }
-
-            var result = 0L
-            var prevOp = operations.first().toOp()
-
-            for (i in operations.indices) {
-                val opCh = operations[i]
-
-                if (opCh != ' ' && accs.allReady()) {
-                    result += flushGroup(accs, prevOp)
-                    prevOp = opCh.toOp()
-                }
-
-                readDigitsAtColumn(i, numbers, accs)
-            }
-
-            result + flushGroup(accs, prevOp)
+        require(operations.isNotEmpty() && operations.first() != ' ') {
+            "Expected operations.first() to be an operator (non-space), but was: '${operations.firstOrNull()}'"
         }
 
-    override fun part2(): Long =
-        solve(2025) { allLines ->
-            val operations = allLines.last()
-            val numbers = allLines.dropLast(1)
+        val accs = Array(numbers.size) { Acc() }
 
-            var result = 0L
-            val candidates = ArrayDeque<Long>()
+        var result = 0L
+        var prevOp = operations.first().toOp()
 
-            for (i in operations.indices.reversed()) {
-                val number = readVerticalNumberAtColumn(i, numbers) ?: continue
-                candidates.addLast(number)
+        for (i in operations.indices) {
+            val opCh = operations[i]
 
-                val opCh = operations[i]
-                if (opCh != ' ') {
-                    result += candidates.consumeReduce(opCh.toOp())
-                }
+            if (opCh != ' ' && accs.allReady()) {
+                result += flushGroup(accs, prevOp)
+                prevOp = opCh.toOp()
             }
 
-            if (candidates.isNotEmpty()) {
-                val fallbackOp =
-                    operations.firstOrNull { it != ' ' }?.toOp()
-                        ?: error("No operator found to reduce the remaining candidates.")
-
-                result += candidates.consumeReduce(fallbackOp)
-            }
-
-            result
+            readDigitsAtColumn(i, numbers, accs)
         }
+
+        return result + flushGroup(accs, prevOp)
+    }
+
+    override fun part2(input: List<String>): Long {
+        val operations = input.last()
+        val numbers = input.dropLast(1)
+
+        var result = 0L
+        val candidates = ArrayDeque<Long>()
+
+        for (i in operations.indices.reversed()) {
+            val number = readVerticalNumberAtColumn(i, numbers) ?: continue
+            candidates.addLast(number)
+
+            val opCh = operations[i]
+            if (opCh != ' ') {
+                result += candidates.consumeReduce(opCh.toOp())
+            }
+        }
+
+        if (candidates.isNotEmpty()) {
+            val fallbackOp =
+                operations.firstOrNull { it != ' ' }?.toOp()
+                    ?: error("No operator found to reduce the remaining candidates.")
+
+            result += candidates.consumeReduce(fallbackOp)
+        }
+
+        return result
+    }
 }
 
 fun main() {

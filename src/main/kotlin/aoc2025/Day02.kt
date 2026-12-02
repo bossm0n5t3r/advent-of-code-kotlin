@@ -2,9 +2,11 @@ package aoc2025
 
 import utils.Problem
 import utils.runProblem
-import utils.solve
 
 object Day02 : Problem<Long> {
+    override val year = 2025
+    override val day = 2
+
     private fun Long.isSimpleInvalid(): Boolean =
         this.toString().let { it.take(it.length / 2).repeat(2) == it }
 
@@ -15,15 +17,13 @@ object Day02 : Problem<Long> {
             }
             .sum()
 
-    override fun part1(): Long =
-        solve(2025) { lines ->
-            lines.first().split(",").sumOf { range ->
-                range
-                    .split("-")
-                    .map { it.toLong() }
-                    .let { it[0] to it[1] }
-                    .findInvalidIds { it.isSimpleInvalid() }
-            }
+    override fun part1(input: List<String>): Long =
+        input.first().split(",").sumOf { range ->
+            range
+                .split("-")
+                .map { it.toLong() }
+                .let { it[0] to it[1] }
+                .findInvalidIds { it.isSimpleInvalid() }
         }
 
     private fun Long.isInvalid(): Boolean {
@@ -38,15 +38,13 @@ object Day02 : Problem<Long> {
         return false
     }
 
-    override fun part2(): Long =
-        solve(2025) { lines ->
-            lines.first().split(",").sumOf { range ->
-                range
-                    .split("-")
-                    .map { it.toLong() }
-                    .let { it[0] to it[1] }
-                    .findInvalidIds { it.isInvalid() }
-            }
+    override fun part2(input: List<String>): Long =
+        input.first().split(",").sumOf { range ->
+            range
+                .split("-")
+                .map { it.toLong() }
+                .let { it[0] to it[1] }
+                .findInvalidIds { it.isInvalid() }
         }
 }
 

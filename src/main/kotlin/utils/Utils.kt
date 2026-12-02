@@ -40,14 +40,29 @@ fun <T> Pair<T, T>.verify() {
     }
 }
 
+/** Returns the puzzle input file for the given [year] and [day]. */
+internal fun inputFile(
+    year: Int,
+    day: Int,
+): File = File("$RESOURCE_PATH/aoc$year/Day${day.toString().padStart(2, '0')}.txt")
+
+private fun File.requireReadable(): File {
+    require(isFile) { "Input file not found: $path" }
+    require(readText().isNotBlank()) { "Input file is blank: $path" }
+    return this
+}
+
+/** Reads the puzzle input lines for the given [year] and [day]. */
+fun readInput(
+    year: Int,
+    day: Int,
+): List<String> = inputFile(year, day).requireReadable().readLines()
+
 fun getInputFile(year: Int): File {
     val name = Throwable().stackTrace.first { it.className.contains("Day") }.fileName
     requireNotNull(name) { "Not found file name" }
-    val day = name.substringBefore(".kt").removePrefix("Day").padStart(2, '0')
-    val file = File("$RESOURCE_PATH/aoc$year/Day$day.txt")
-    require(file.isFile) { "Input file not found: ${file.path}" }
-    require(file.readText().isNotBlank()) { "Input file is blank: ${file.path}" }
-    return file
+    val day = name.substringBefore(".kt").removePrefix("Day").toInt()
+    return inputFile(year, day).requireReadable()
 }
 
 fun Map<Pair<Int, Int>, Char>.debug() {

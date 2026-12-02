@@ -2,42 +2,41 @@ package aoc2025
 
 import utils.Problem
 import utils.runProblem
-import utils.solve
 
 object Day01 : Problem<Int> {
+    override val year = 2025
+    override val day = 1
+
     private val directionSign = mapOf("L" to -1, "R" to 1)
 
     private fun String.toSign() = requireNotNull(directionSign[this])
 
     private fun String.toSignAndDistance() = this.take(1).toSign() to this.substring(1).toInt()
 
-    override fun part1() =
-        solve(2025) { lines ->
-            lines
-                .runningFold(50) { acc, line ->
-                    val (sign, distance) = line.toSignAndDistance()
-                    ((acc + sign * distance) % 100 + 100) % 100
-                }
-                .count { it == 0 }
-        }
-
-    override fun part2() =
-        solve(2025) { lines ->
-            var result = 0
-            lines.runningFold(50) { acc, line ->
+    override fun part1(input: List<String>) =
+        input
+            .runningFold(50) { acc, line ->
                 val (sign, distance) = line.toSignAndDistance()
-
-                result += zerosDuring(acc, sign, distance)
-
-                var tmp = acc + sign * distance
-                while (tmp < 0) {
-                    tmp += 100
-                }
-                tmp % 100
+                ((acc + sign * distance) % 100 + 100) % 100
             }
+            .count { it == 0 }
 
-            result
+    override fun part2(input: List<String>): Int {
+        var result = 0
+        input.runningFold(50) { acc, line ->
+            val (sign, distance) = line.toSignAndDistance()
+
+            result += zerosDuring(acc, sign, distance)
+
+            var tmp = acc + sign * distance
+            while (tmp < 0) {
+                tmp += 100
+            }
+            tmp % 100
         }
+
+        return result
+    }
 
     private fun zerosDuring(
         start: Int,

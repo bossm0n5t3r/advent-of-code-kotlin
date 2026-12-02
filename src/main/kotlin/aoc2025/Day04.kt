@@ -2,9 +2,11 @@ package aoc2025
 
 import utils.Problem
 import utils.runProblem
-import utils.solve
 
 object Day04 : Problem<Int> {
+    override val year = 2025
+    override val day = 4
+
     private val allDirections =
         listOf(
             -1 to -1,
@@ -54,10 +56,7 @@ object Day04 : Problem<Int> {
         }
     }
 
-    override fun part1(): Int =
-        solve(2025) {
-            it.toGrid().getAllRollsOfPaper()
-        }
+    override fun part1(input: List<String>): Int = input.toGrid().getAllRollsOfPaper()
 
     private fun Array<CharArray>.removeAllRollsOfPaper(): Int {
         var result = 0
@@ -69,10 +68,7 @@ object Day04 : Problem<Int> {
         }
     }
 
-    override fun part2(): Int =
-        solve(2025) {
-            it.toGrid().removeAllRollsOfPaper()
-        }
+    override fun part2(input: List<String>): Int = input.toGrid().removeAllRollsOfPaper()
 }
 
 fun main() {
