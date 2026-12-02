@@ -10,7 +10,7 @@ fun main() {
         this.split(" ").filter { it.isNotBlank() }.map { it.trim().toInt() }.toSet()
 
     fun part1(): Long =
-        getInputFile().readLines().sumOf { line ->
+        getInputFile(2023).readLines().sumOf { line ->
             line
                 .split(":", "|")
                 .drop(1)
@@ -26,7 +26,7 @@ fun main() {
 
     fun part2(): Int {
         val result = mutableMapOf<Int, Int>()
-        getInputFile().readLines().forEachIndexed { index, line ->
+        getInputFile(2023).readLines().forEachIndexed { index, line ->
             val cardIndex = index + 1
             val currentCards = result.getOrDefault(cardIndex, 0) + 1
             result[cardIndex] = currentCards

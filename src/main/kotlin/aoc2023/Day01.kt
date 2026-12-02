@@ -6,7 +6,7 @@ import utils.verify
 /** --- Day 1: Trebuchet?! --- */
 fun main() {
     fun part1(): Int =
-        getInputFile().readLines().sumOf { line ->
+        getInputFile(2023).readLines().sumOf { line ->
             line.filter { it.isDigit() }.let { "${it.first()}${it.last()}".toInt() }
         }
 
@@ -24,7 +24,7 @@ fun main() {
                 "eight",
                 "nine",
             )
-        return getInputFile().readLines().sumOf { line ->
+        return getInputFile(2023).readLines().sumOf { line ->
             val indexToInt =
                 numbers.mapIndexed { index, number ->
                     line.indexOf(number) to index

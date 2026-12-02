@@ -10,7 +10,7 @@ fun main() {
         greenCubes: Int,
         blueCubes: Int,
     ): Int {
-        return getInputFile().readLines().sumOf { line ->
+        return getInputFile(2023).readLines().sumOf { line ->
             val splitLine = line.split(':', ';', ',').map { it.trim().split(" ") }
             val id = splitLine.first().last().toInt()
             splitLine.drop(1).forEach { (count, color) ->
@@ -25,7 +25,7 @@ fun main() {
     }
 
     fun part2(): Int =
-        getInputFile().readLines().sumOf { line ->
+        getInputFile(2023).readLines().sumOf { line ->
             line
                 .split(':', ';', ',')
                 .map { it.trim().split(" ") }

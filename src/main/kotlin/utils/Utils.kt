@@ -3,7 +3,6 @@ package utils
 import java.io.File
 import java.math.BigInteger
 import java.security.MessageDigest
-import java.time.Year
 
 private const val RESOURCE_PATH = "src/main/resources"
 
@@ -25,7 +24,7 @@ fun String.readInput() = this.asInputStream().bufferedReader().readLines()
 fun <T> solve(
     year: Int,
     function: (lines: List<String>) -> T,
-): T = function(getInputFile(Year.of(year)).readLines())
+): T = function(getInputFile(year).readLines())
 
 /** Converts string to md5 hash. */
 fun String.md5() =
@@ -41,7 +40,7 @@ fun <T> Pair<T, T>.verify() {
     }
 }
 
-fun getInputFile(year: Year = Year.now()): File {
+fun getInputFile(year: Int): File {
     val name = Throwable().stackTrace.first { it.className.contains("Day") }.fileName
     requireNotNull(name) { "Not found file name" }
     val day = name.substringBefore(".kt").removePrefix("Day").padStart(2, '0')

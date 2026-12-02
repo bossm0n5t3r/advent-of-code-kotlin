@@ -9,7 +9,7 @@ fun main() {
     val dc = intArrayOf(-1, 0, 1, -1, 1, -1, 0, 1)
 
     fun part1(): Int {
-        val engineSchematic = getInputFile().readLines().map { it.toCharArray() }.toTypedArray()
+        val engineSchematic = getInputFile(2023).readLines().map { it.toCharArray() }.toTypedArray()
         val r = engineSchematic.size
         val c = engineSchematic.first().size
         val symbols = mutableListOf<Pair<Int, Int>>()
@@ -60,7 +60,7 @@ fun main() {
     }
 
     fun part2(): Int {
-        val engineSchematic = getInputFile().readLines().map { it.toCharArray() }.toTypedArray()
+        val engineSchematic = getInputFile(2023).readLines().map { it.toCharArray() }.toTypedArray()
         val r = engineSchematic.size
         val c = engineSchematic.first().size
         val gears = mutableListOf<Pair<Int, Int>>()
