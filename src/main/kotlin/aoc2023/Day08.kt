@@ -1,5 +1,6 @@
 package aoc2023
 
+import utils.lcm
 import utils.solve
 import utils.verify
 
@@ -53,19 +54,6 @@ fun main() {
     fun part2() =
         solve(2023) { lines ->
             val instructions = lines.first().toInstructions()
-
-            fun gcm(
-                a: Long,
-                b: Long,
-            ): Long {
-                if (b == 0L) return a
-                return gcm(b, a % b)
-            }
-
-            fun lcm(
-                a: Long,
-                b: Long,
-            ): Long = a * b / gcm(a, b)
 
             val initialNodes = mutableListOf<String>()
             val strToNode =

@@ -1,17 +1,17 @@
 package utils
 
-fun gcm(
+fun gcd(
     a: Long,
     b: Long,
 ): Long {
     if (b == 0L) return a
-    return gcm(b, a % b)
+    return gcd(b, a % b)
 }
 
 fun lcm(
     a: Long,
     b: Long,
-): Long = a * b / gcm(a, b)
+): Long = a * b / gcd(a, b)
 
 fun <T> List<List<T>>.transpose(): List<List<T>> =
     (this[0].indices).map { i -> (this.indices).map { j -> this[j][i] } }
