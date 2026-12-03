@@ -1,22 +1,31 @@
 package utils
 
-interface Problem<T> {
+interface Problem<P1, P2> {
     val year: Int
     val day: Int
 
-    fun part1(input: List<String>): T
+    fun part1(input: List<String>): P1
 
-    fun part2(input: List<String>): T
+    fun part2(input: List<String>): P2
 }
 
-fun <T> Problem<T>.runProblem(
-    part1Answer: T,
-    part2Answer: T,
+/** Reads this problem's puzzle input. */
+fun Problem<*, *>.readInput(): List<String> = readInput(year, day)
+
+/** Solves part 1 with this problem's puzzle input. */
+fun <P1> Problem<P1, *>.part1(): P1 = part1(readInput())
+
+/** Solves part 2 with this problem's puzzle input. */
+fun <P2> Problem<*, P2>.part2(): P2 = part2(readInput())
+
+fun <P1, P2> Problem<P1, P2>.runProblem(
+    part1Answer: P1,
+    part2Answer: P2,
 ) {
     println("=== ${this::class.simpleName} ===")
     println()
 
-    val input = readInput(year, day)
+    val input = readInput()
 
     val part1 = runCatching {
         part1(input)

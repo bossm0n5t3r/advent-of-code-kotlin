@@ -3,7 +3,7 @@ package aoc2025
 import utils.Problem
 import utils.runProblem
 
-object Day02 : Problem<Long> {
+object Day02 : Problem<Long, Long> {
     override val year = 2025
     override val day = 2
 

@@ -4,7 +4,7 @@ import java.util.TreeMap
 import utils.Problem
 import utils.runProblem
 
-object Day05 : Problem<Long> {
+object Day05 : Problem<Long, Long> {
     override val year = 2025
     override val day = 5
 
