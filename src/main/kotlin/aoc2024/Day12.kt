@@ -1,9 +1,12 @@
 package aoc2024
 
-import utils.solve
+import utils.Problem
 
 /** --- Day 12: Garden Groups --- */
-object Day12 {
+object Day12 : Problem<Int, Int> {
+    override val year = 2024
+    override val day = 12
+
     private enum class Dir {
         U,
         R,
@@ -72,13 +75,9 @@ object Day12 {
         }
         .toSet()
 
-    fun part1() =
-        solve(2024) { lines ->
-            lines.asRegions().sumOf { it.size * it.perimeter().size }
-        }
+    override fun part1(input: List<String>): Int =
+        input.asRegions().sumOf { it.size * it.perimeter().size }
 
-    fun part2() =
-        solve(2024) { lines ->
-            lines.asRegions().sumOf { it.size * it.perimeter().discounted().size }
-        }
+    override fun part2(input: List<String>): Int =
+        input.asRegions().sumOf { it.size * it.perimeter().discounted().size }
 }

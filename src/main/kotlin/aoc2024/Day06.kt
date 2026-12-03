@@ -1,9 +1,12 @@
 package aoc2024
 
-import utils.solve
+import utils.Problem
 
 /** --- Day 6: Guard Gallivant --- */
-object Day06 {
+object Day06 : Problem<Int, Int> {
+    override val year = 2024
+    override val day = 6
+
     private fun List<String>.toGrid() = this.map { it.toCharArray() }.toTypedArray()
 
     private val diff = listOf(-1 to 0, 0 to 1, 1 to 0, 0 to -1)
@@ -46,26 +49,24 @@ object Day06 {
         return location
     }
 
-    fun part1() =
-        solve(2024) { lines ->
-            val grid = lines.toGrid()
-            val (m, n) = grid.size to grid.first().size
-            val startPoint = grid.getStart()
-            val visited = justWalk(grid, startPoint)
-            visited.map { it.first }.toSet().size
-        }
+    override fun part1(input: List<String>): Int {
+        val grid = input.toGrid()
+        val (m, n) = grid.size to grid.first().size
+        val startPoint = grid.getStart()
+        val visited = justWalk(grid, startPoint)
+        return visited.map { it.first }.toSet().size
+    }
 
-    fun part2() =
-        solve(2024) { lines ->
-            val grid = lines.toGrid()
-            val (m, n) = grid.size to grid.first().size
-            val startPoint = grid.getStart()
-            val candidates = justWalk(grid, startPoint).map { it.first }.toSet()
-            (candidates - startPoint).count { obstruction ->
-                grid[obstruction.first][obstruction.second] = '#'
-                justWalk(grid, startPoint, true).isEmpty().also {
-                    grid[obstruction.first][obstruction.second] = '.'
-                }
+    override fun part2(input: List<String>): Int {
+        val grid = input.toGrid()
+        val (m, n) = grid.size to grid.first().size
+        val startPoint = grid.getStart()
+        val candidates = justWalk(grid, startPoint).map { it.first }.toSet()
+        return (candidates - startPoint).count { obstruction ->
+            grid[obstruction.first][obstruction.second] = '#'
+            justWalk(grid, startPoint, true).isEmpty().also {
+                grid[obstruction.first][obstruction.second] = '.'
             }
         }
+    }
 }

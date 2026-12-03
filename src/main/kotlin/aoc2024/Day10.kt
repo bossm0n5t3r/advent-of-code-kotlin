@@ -2,10 +2,13 @@ package aoc2024
 
 import java.util.LinkedList
 import java.util.Queue
-import utils.solve
+import utils.Problem
 
 /** --- Day 10: Hoof It --- */
-object Day10 {
+object Day10 : Problem<Int, Int> {
+    override val year = 2024
+    override val day = 10
+
     private fun List<String>.toGrid() =
         this.map { line -> line.map { if (it == '.') -1 else it - '0' } }
 
@@ -52,33 +55,31 @@ object Day10 {
         return result
     }
 
-    fun part1() =
-        solve(2024) { lines ->
-            val grid = lines.toGrid()
-            val (m, n) = grid.size to grid[0].size
-            var result = 0
-            for (r in 0 until m) {
-                for (c in 0 until n) {
-                    if (grid[r][c] == 0) {
-                        result += bfs(grid, r to c)
-                    }
+    override fun part1(input: List<String>): Int {
+        val grid = input.toGrid()
+        val (m, n) = grid.size to grid[0].size
+        var result = 0
+        for (r in 0 until m) {
+            for (c in 0 until n) {
+                if (grid[r][c] == 0) {
+                    result += bfs(grid, r to c)
                 }
             }
-            result
         }
+        return result
+    }
 
-    fun part2() =
-        solve(2024) { lines ->
-            val grid = lines.toGrid()
-            val (m, n) = grid.size to grid[0].size
-            var result = 0
-            for (r in 0 until m) {
-                for (c in 0 until n) {
-                    if (grid[r][c] == 0) {
-                        result += bfs(grid, r to c, false)
-                    }
+    override fun part2(input: List<String>): Int {
+        val grid = input.toGrid()
+        val (m, n) = grid.size to grid[0].size
+        var result = 0
+        for (r in 0 until m) {
+            for (c in 0 until n) {
+                if (grid[r][c] == 0) {
+                    result += bfs(grid, r to c, false)
                 }
             }
-            result
         }
+        return result
+    }
 }

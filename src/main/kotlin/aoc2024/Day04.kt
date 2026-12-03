@@ -1,9 +1,12 @@
 package aoc2024
 
-import utils.solve
+import utils.Problem
 
 /** --- Day 4: Ceres Search --- */
-object Day04 {
+object Day04 : Problem<Long, Long> {
+    override val year = 2024
+    override val day = 4
+
     private val direction =
         listOf(
             listOf(0, 0, 0, 0) to listOf(0, 1, 2, 3), // ->
@@ -34,44 +37,42 @@ object Day04 {
         }
     }
 
-    fun part1() =
-        solve(2024) { lines ->
-            val letters = lines.map { it.toList() }
-            val (m, n) = letters.size to letters.first().size
-            var result = 0L
-            for (r in 0 until m) {
-                for (c in 0 until n) {
-                    if (letters[r][c] == 'X') {
-                        result += letters.count(m, n, r, c)
-                    }
+    override fun part1(input: List<String>): Long {
+        val letters = input.map { it.toList() }
+        val (m, n) = letters.size to letters.first().size
+        var result = 0L
+        for (r in 0 until m) {
+            for (c in 0 until n) {
+                if (letters[r][c] == 'X') {
+                    result += letters.count(m, n, r, c)
                 }
             }
-            result
         }
+        return result
+    }
 
     private val xShapeDirection = listOf(-1, -1, 0, 1, 1) to listOf(-1, 1, 0, -1, 1)
     private val xShapeStringSet = setOf("MSAMS", "MMASS", "SSAMM", "SMASM")
 
-    fun part2() =
-        solve(2024) { lines ->
-            val letters = lines.map { it.toList() }
-            val (m, n) = letters.size to letters.first().size
-            var result = 0L
-            for (r in 0 until m) {
-                for (c in 0 until n) {
-                    if (letters[r][c] == 'A') {
-                        val (dr, dc) = xShapeDirection
-                        if (dr.all { it + r in 0 until m }.not()) continue
-                        if (dc.all { it + c in 0 until n }.not()) continue
-                        val tmp =
-                            dr.map { it + r }
-                                .zip(dc.map { it + c })
-                                .map { letters[it.first][it.second] }
-                                .joinToString("")
-                        if (xShapeStringSet.contains(tmp)) result++
-                    }
+    override fun part2(input: List<String>): Long {
+        val letters = input.map { it.toList() }
+        val (m, n) = letters.size to letters.first().size
+        var result = 0L
+        for (r in 0 until m) {
+            for (c in 0 until n) {
+                if (letters[r][c] == 'A') {
+                    val (dr, dc) = xShapeDirection
+                    if (dr.all { it + r in 0 until m }.not()) continue
+                    if (dc.all { it + c in 0 until n }.not()) continue
+                    val tmp =
+                        dr.map { it + r }
+                            .zip(dc.map { it + c })
+                            .map { letters[it.first][it.second] }
+                            .joinToString("")
+                    if (xShapeStringSet.contains(tmp)) result++
                 }
             }
-            result
         }
+        return result
+    }
 }

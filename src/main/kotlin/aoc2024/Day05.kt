@@ -1,9 +1,12 @@
 package aoc2024
 
-import utils.solve
+import utils.Problem
 
 /** --- Day 5: Print Queue --- */
-object Day05 {
+object Day05 : Problem<Int, Int> {
+    override val year = 2024
+    override val day = 5
+
     private const val PAGE_SPLITTER = '|'
     private const val PAGE_COMMA = ','
 
@@ -36,11 +39,10 @@ object Day05 {
         return if (isRightOrder) pages[pages.size / 2] else 0
     }
 
-    fun part1() =
-        solve(2024) { lines ->
-            val (firstSection, secondSection) = lines.toSections()
-            secondSection.sumOf { it.returnMiddleNumberIfRightOrderOrZero(firstSection) }
-        }
+    override fun part1(input: List<String>): Int {
+        val (firstSection, secondSection) = input.toSections()
+        return secondSection.sumOf { it.returnMiddleNumberIfRightOrderOrZero(firstSection) }
+    }
 
     private fun List<Int>.makeCorrectOrdering(firstSection: Map<Int, Set<Int>>): List<Int> {
         val candidates = this.toMutableList()
@@ -67,9 +69,8 @@ object Day05 {
         else 0
     }
 
-    fun part2() =
-        solve(2024) { lines ->
-            val (firstSection, secondSection) = lines.toSections()
-            secondSection.sumOf { it.returnMiddleNumberIfIncorrectlyOrderOrZero(firstSection) }
-        }
+    override fun part2(input: List<String>): Int {
+        val (firstSection, secondSection) = input.toSections()
+        return secondSection.sumOf { it.returnMiddleNumberIfIncorrectlyOrderOrZero(firstSection) }
+    }
 }

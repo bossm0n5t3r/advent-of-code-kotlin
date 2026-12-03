@@ -2,6 +2,8 @@ package aoc2024
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import utils.part1
+import utils.part2
 
 class Day05Test {
     @Test

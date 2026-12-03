@@ -1,35 +1,33 @@
 package aoc2024
 
 import kotlin.math.abs
-import utils.solve
+import utils.Problem
 
 /** --- Day 1: Historian Hysteria --- */
-object Day01 {
-    fun part1() =
-        solve(2024) { lines ->
-            val (left, right) =
-                lines
-                    .map { line ->
-                        line.split(Regex("\\s+")).map { it.toInt() }.let { it.first() to it.last() }
-                    }
-                    .unzip()
-            left.sorted().zip(right.sorted()).sumOf { abs(it.first - it.second) }
-        }
+object Day01 : Problem<Int, Long> {
+    override val year = 2024
+    override val day = 1
 
-    fun part2() =
-        solve(2024) { lines ->
-            val (left, right) =
-                lines
-                    .map { line ->
-                        line
-                            .split(Regex("\\s+"))
-                            .map { it.toLong() }
-                            .let { it.first() to it.last() }
-                    }
-                    .unzip()
+    override fun part1(input: List<String>): Int {
+        val (left, right) =
+            input
+                .map { line ->
+                    line.split(Regex("\\s+")).map { it.toInt() }.let { it.first() to it.last() }
+                }
+                .unzip()
+        return left.sorted().zip(right.sorted()).sumOf { abs(it.first - it.second) }
+    }
 
-            val frequencies = right.groupingBy { it }.eachCount()
+    override fun part2(input: List<String>): Long {
+        val (left, right) =
+            input
+                .map { line ->
+                    line.split(Regex("\\s+")).map { it.toLong() }.let { it.first() to it.last() }
+                }
+                .unzip()
 
-            left.sumOf { number -> number * frequencies.getOrDefault(number, 0) }
-        }
+        val frequencies = right.groupingBy { it }.eachCount()
+
+        return left.sumOf { number -> number * frequencies.getOrDefault(number, 0) }
+    }
 }

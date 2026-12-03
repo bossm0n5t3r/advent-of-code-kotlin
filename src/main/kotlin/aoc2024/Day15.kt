@@ -1,9 +1,12 @@
 package aoc2024
 
-import utils.solve
+import utils.Problem
 
 /** --- Day 15: Warehouse Woes --- */
-object Day15 {
+object Day15 : Problem<Long, Long> {
+    override val year = 2024
+    override val day = 15
+
     private const val FLOOR = '.'
     private const val WALL = '#'
     private const val SINGLE_BOX = 'O'
@@ -112,13 +115,7 @@ object Day15 {
             .sumOf { it.getGPSCoordinates() }
     }
 
-    fun part1() =
-        solve(2024) { lines ->
-            run(lines, false)
-        }
+    override fun part1(input: List<String>): Long = run(input, false)
 
-    fun part2() =
-        solve(2024) { lines ->
-            run(lines, true)
-        }
+    override fun part2(input: List<String>): Long = run(input, true)
 }

@@ -1,13 +1,13 @@
 package aoc2024
 
-import utils.solve
+import utils.Problem
 
 /** --- Day 2: Red-Nosed Reports --- */
-object Day02 {
-    fun part1() =
-        solve(2024) { lines ->
-            lines.count { it.isSafe() }
-        }
+object Day02 : Problem<Int, Int> {
+    override val year = 2024
+    override val day = 2
+
+    override fun part1(input: List<String>): Int = input.count { it.isSafe() }
 
     private fun String.isSafe(): Boolean = this.toIntList().isSafe()
 
@@ -21,10 +21,7 @@ object Day02 {
         }
     }
 
-    fun part2() =
-        solve(2024) { lines ->
-            lines.count { it.isSafeWithTolerate() }
-        }
+    override fun part2(input: List<String>): Int = input.count { it.isSafeWithTolerate() }
 
     private fun String.isSafeWithTolerate(): Boolean {
         if (this.isSafe()) return true

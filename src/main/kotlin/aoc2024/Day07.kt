@@ -1,9 +1,12 @@
 package aoc2024
 
-import utils.solve
+import utils.Problem
 
 /** --- Day 7: Bridge Repair --- */
-object Day07 {
+object Day07 : Problem<Long, Long> {
+    override val year = 2024
+    override val day = 7
+
     private fun dfs(
         candidates: List<Long>,
         expectResult: Long,
@@ -31,10 +34,7 @@ object Day07 {
         return dfs(candidates, expectResult, candidates[0], 1)
     }
 
-    fun part1() =
-        solve(2024) { lines ->
-            lines.sumOf { it.getCalibrationResult() }
-        }
+    override fun part1(input: List<String>): Long = input.sumOf { it.getCalibrationResult() }
 
     private fun String.getCalibrationResultWithConcat(): Long {
         val (rawExpectResult, rawCandidates) = split(": ").map { it.trim() }
@@ -43,8 +43,7 @@ object Day07 {
         return dfs(candidates, expectResult, candidates[0], 1, true)
     }
 
-    fun part2() =
-        solve(2024) { lines ->
-            lines.sumOf { line -> line.getCalibrationResultWithConcat() }
-        }
+    override fun part2(input: List<String>): Long = input.sumOf { line ->
+        line.getCalibrationResultWithConcat()
+    }
 }

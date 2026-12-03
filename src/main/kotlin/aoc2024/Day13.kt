@@ -2,10 +2,13 @@ package aoc2024
 
 import kotlin.math.abs
 import kotlin.math.roundToLong
-import utils.solve
+import utils.Problem
 
 /** --- Day 13: Claw Contraption --- */
-object Day13 {
+object Day13 : Problem<Long, Long> {
+    override val year = 2024
+    override val day = 13
+
     private val NUMBER_REGEX = Regex("\\d+")
 
     private fun List<String>.toMachines(): List<List<String>> {
@@ -55,13 +58,8 @@ object Day13 {
     private fun String.parseNumbers(): List<Int> =
         NUMBER_REGEX.findAll(this).map { it.value.toInt() }.toList()
 
-    fun part1() =
-        solve(2024) { lines ->
-            lines.toMachines().sumOf { it.getFewestToken() }
-        }
+    override fun part1(input: List<String>): Long = input.toMachines().sumOf { it.getFewestToken() }
 
-    fun part2() =
-        solve(2024) { lines ->
-            lines.toMachines().sumOf { it.getFewestToken(10_000_000_000_000) }
-        }
+    override fun part2(input: List<String>): Long =
+        input.toMachines().sumOf { it.getFewestToken(10_000_000_000_000) }
 }
