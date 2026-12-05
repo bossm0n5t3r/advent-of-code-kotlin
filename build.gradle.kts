@@ -30,7 +30,8 @@ ktfmt {
 
 tasks.register("newDay") {
     group = "aoc"
-    description = "Creates DayNN.kt and DayNNTest.kt. Usage: ./gradlew newDay -Pyear=2025 -Pday=7"
+    description =
+        "Creates DayNN.kt, DayNN.txt, and DayNNTest.kt. Usage: ./gradlew newDay -Pyear=2025 -Pday=7"
 
     val yearProperty = providers.gradleProperty("year")
     val dayProperty = providers.gradleProperty("day")
@@ -49,9 +50,10 @@ tasks.register("newDay") {
         val name = "Day${day.toString().padStart(2, '0')}"
         val pkg = "aoc$year"
         val solution = root.file("src/main/kotlin/$pkg/$name.kt").asFile
+        val input = root.file("src/main/resources/$pkg/$name.txt").asFile
         val test = root.file("src/test/kotlin/$pkg/${name}Test.kt").asFile
 
-        listOf(solution, test).forEach {
+        listOf(solution, input, test).forEach {
             check(!it.exists()) { "Already exists: ${it.relativeTo(root.asFile)}" }
         }
 
@@ -80,6 +82,9 @@ tasks.register("newDay") {
                 .trimMargin(),
         )
 
+        input.parentFile.mkdirs()
+        input.writeText("")
+
         test.parentFile.mkdirs()
         test.writeText(
             """
@@ -106,6 +111,7 @@ tasks.register("newDay") {
         )
 
         println("Created ${solution.relativeTo(root.asFile)}")
+        println("Created ${input.relativeTo(root.asFile)}")
         println("Created ${test.relativeTo(root.asFile)}")
     }
 }
