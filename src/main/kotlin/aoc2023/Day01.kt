@@ -1,12 +1,12 @@
 package aoc2023
 
-import utils.getInputFile
+import utils.readInput
 import utils.verify
 
 /** --- Day 1: Trebuchet?! --- */
 fun main() {
     fun part1(): Int =
-        getInputFile(2023).readLines().sumOf { line ->
+        readInput(2023).sumOf { line ->
             line.filter { it.isDigit() }.let { "${it.first()}${it.last()}".toInt() }
         }
 
@@ -24,7 +24,7 @@ fun main() {
                 "eight",
                 "nine",
             )
-        return getInputFile(2023).readLines().sumOf { line ->
+        return readInput(2023).sumOf { line ->
             val indexToInt =
                 numbers.mapIndexed { index, number ->
                     line.indexOf(number) to index

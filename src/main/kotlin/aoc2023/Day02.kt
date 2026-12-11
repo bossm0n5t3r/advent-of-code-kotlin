@@ -1,6 +1,6 @@
 package aoc2023
 
-import utils.getInputFile
+import utils.readInput
 import utils.verify
 
 /** --- Day 2: Cube Conundrum --- */
@@ -10,7 +10,7 @@ fun main() {
         greenCubes: Int,
         blueCubes: Int,
     ): Int {
-        return getInputFile(2023).readLines().sumOf { line ->
+        return readInput(2023).sumOf { line ->
             val splitLine = line.split(':', ';', ',').map { it.trim().split(" ") }
             val id = splitLine.first().last().toInt()
             splitLine.drop(1).forEach { (count, color) ->
@@ -25,7 +25,7 @@ fun main() {
     }
 
     fun part2(): Int =
-        getInputFile(2023).readLines().sumOf { line ->
+        readInput(2023).sumOf { line ->
             line
                 .split(':', ';', ',')
                 .map { it.trim().split(" ") }

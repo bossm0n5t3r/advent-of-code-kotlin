@@ -1,7 +1,7 @@
 package aoc2023
 
 import java.math.BigInteger
-import utils.getInputFile
+import utils.readInput
 import utils.verify
 
 /** --- Day 4: Scratchcards --- */
@@ -10,7 +10,7 @@ fun main() {
         this.split(" ").filter { it.isNotBlank() }.map { it.trim().toInt() }.toSet()
 
     fun part1(): Long =
-        getInputFile(2023).readLines().sumOf { line ->
+        readInput(2023).sumOf { line ->
             line
                 .split(":", "|")
                 .drop(1)
@@ -26,7 +26,7 @@ fun main() {
 
     fun part2(): Int {
         val result = mutableMapOf<Int, Int>()
-        getInputFile(2023).readLines().forEachIndexed { index, line ->
+        readInput(2023).forEachIndexed { index, line ->
             val cardIndex = index + 1
             val currentCards = result.getOrDefault(cardIndex, 0) + 1
             result[cardIndex] = currentCards

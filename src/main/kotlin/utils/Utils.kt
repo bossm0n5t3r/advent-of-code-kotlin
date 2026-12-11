@@ -1,12 +1,16 @@
 package utils
 
-import java.io.File
 import java.math.BigInteger
 import java.security.MessageDigest
 
-private const val RESOURCE_PATH = "src/main/resources"
+private object InputResources {
+    fun open(path: String) =
+        requireNotNull(javaClass.classLoader.getResourceAsStream(path)) {
+            "Input resource not found: $path"
+        }
+}
 
-fun String.asInputStream() = File("$RESOURCE_PATH/aoc$this").inputStream()
+fun String.asInputStream() = InputResources.open("aoc$this")
 
 /** Reads and works for each line from the given input txt file. */
 fun String.readInputForEachLine(work: (String) -> Unit) =
@@ -15,16 +19,16 @@ fun String.readInputForEachLine(work: (String) -> Unit) =
     }
 
 fun <T> String.mapInputForEachLine(work: (String) -> T): List<T> =
-    this.asInputStream().bufferedReader().readLines().map {
+    this.readInput().map {
         work(it)
     }
 
-fun String.readInput() = this.asInputStream().bufferedReader().readLines()
+fun String.readInput() = this.asInputStream().bufferedReader().use { it.readLines() }
 
 fun <T> solve(
     year: Int,
     function: (lines: List<String>) -> T,
-): T = function(getInputFile(year).readLines())
+): T = function(readInput(year))
 
 /** Converts string to md5 hash. */
 fun String.md5() =
@@ -40,29 +44,23 @@ fun <T> Pair<T, T>.verify() {
     }
 }
 
-/** Returns the puzzle input file for the given [year] and [day]. */
-internal fun inputFile(
-    year: Int,
-    day: Int,
-): File = File("$RESOURCE_PATH/aoc$year/Day${day.toString().padStart(2, '0')}.txt")
-
-private fun File.requireReadable(): File {
-    require(isFile) { "Input file not found: $path" }
-    require(readText().isNotBlank()) { "Input file is blank: $path" }
-    return this
-}
-
 /** Reads the puzzle input lines for the given [year] and [day]. */
 fun readInput(
     year: Int,
     day: Int,
-): List<String> = inputFile(year, day).requireReadable().readLines()
+): List<String> {
+    val path = "$year/Day${day.toString().padStart(2, '0')}.txt"
+    val lines = path.readInput()
+    require(lines.any { it.isNotBlank() }) { "Input resource is blank: aoc$path" }
+    return lines
+}
 
-fun getInputFile(year: Int): File {
+/** Reads the puzzle input for legacy solutions that infer the day from the caller. */
+fun readInput(year: Int): List<String> {
     val name = Throwable().stackTrace.first { it.className.contains("Day") }.fileName
     requireNotNull(name) { "Not found file name" }
     val day = name.substringBefore(".kt").removePrefix("Day").toInt()
-    return inputFile(year, day).requireReadable()
+    return readInput(year, day)
 }
 
 fun Map<Pair<Int, Int>, Char>.debug() {
