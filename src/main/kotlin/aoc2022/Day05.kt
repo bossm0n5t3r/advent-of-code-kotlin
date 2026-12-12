@@ -1,6 +1,5 @@
 package aoc2022
 
-import java.util.Stack
 import utils.readInputForEachLine
 import utils.verify
 
@@ -8,24 +7,20 @@ import utils.verify
 fun main() {
     fun parseCraftsFromString(
         str: String,
-        stacks: MutableMap<Int, Stack<Char>>,
+        stacks: MutableMap<Int, ArrayDeque<Char>>,
     ) = run {
         str.chunked(4)
             .map { str -> str.trim() }
             .forEachIndexed { index, str ->
-                if (str.isNotBlank() && str.length > 1) {
-                    val stackIdx = index + 1
-                    val crate = str[1]
-                    if (!stacks.containsKey(stackIdx)) {
-                        stacks[stackIdx] = Stack()
-                    }
-                    stacks[stackIdx]?.add(0, crate)
+                if (str.isNotBlank()) {
+                    val stack = stacks.getOrPut(index + 1) { ArrayDeque() }
+                    if (str.startsWith('[')) stack.addFirst(str[1])
                 }
             }
     }
 
     fun part1(): String {
-        val stacks = mutableMapOf(0 to Stack<Char>())
+        val stacks = sortedMapOf<Int, ArrayDeque<Char>>()
 
         var parseStack = true
         "2022/Day05.txt"
@@ -37,22 +32,20 @@ fun main() {
                         parseStack = false
                     }
                 } else {
-                    val (craftsToMove, from, to) =
+                    val [craftsToMove, from, to] =
                         it.split("move", "from", "to").drop(1).map { s -> s.trim().toInt() }
 
                     repeat(craftsToMove) {
-                        stacks[from]?.pop()?.run {
-                            stacks[to]?.add(this)
-                        }
+                        stacks.getValue(to).addLast(stacks.getValue(from).removeLast())
                     }
                 }
             }
 
-        return stacks.keys.sorted().drop(1).mapNotNull { stacks[it]?.peek() }.joinToString("")
+        return stacks.values.joinToString("") { it.last().toString() }
     }
 
     fun part2(): String {
-        val stacks = mutableMapOf(0 to Stack<Char>())
+        val stacks = sortedMapOf<Int, ArrayDeque<Char>>()
 
         var parseStack = true
         "2022/Day05.txt"
@@ -64,26 +57,18 @@ fun main() {
                         parseStack = false
                     }
                 } else {
-                    val (craftsToMove, from, to) =
+                    val [craftsToMove, from, to] =
                         it.split("move", "from", "to").drop(1).map { s -> s.trim().toInt() }
 
-                    val tmpStack = Stack<Char>()
-
+                    val moved = ArrayDeque<Char>()
                     repeat(craftsToMove) {
-                        stacks[from]?.pop()?.run {
-                            tmpStack.add(this)
-                        }
+                        moved.addFirst(stacks.getValue(from).removeLast())
                     }
-
-                    repeat(craftsToMove) {
-                        tmpStack.pop().run {
-                            stacks[to]?.add(this)
-                        }
-                    }
+                    stacks.getValue(to).addAll(moved)
                 }
             }
 
-        return stacks.keys.sorted().drop(1).mapNotNull { stacks[it]?.peek() }.joinToString("")
+        return stacks.values.joinToString("") { it.last().toString() }
     }
 
     (part1() to "VWLCWGSDQ").verify()

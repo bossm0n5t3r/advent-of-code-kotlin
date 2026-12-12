@@ -2,6 +2,13 @@
 
 - [https://adventofcode.com/](https://adventofcode.com/)
 
+## Usage
+
+```sh
+./gradlew test
+./gradlew newDay -Pyear=2025 -Pday=7
+```
+
 ## [2025](https://adventofcode.com/2025)
 
 |                                Day                                |                      File                      |
