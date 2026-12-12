@@ -8,10 +8,8 @@ repositories {
 }
 
 dependencies {
+    testImplementation(platform(libs.junit.bom))
     testImplementation(libs.kotlin.test.junit5)
-    testImplementation(libs.junit.jupiter.api)
-    testImplementation(libs.junit.jupiter.engine)
-    testImplementation(libs.assertj.core)
 }
 
 tasks.test {
