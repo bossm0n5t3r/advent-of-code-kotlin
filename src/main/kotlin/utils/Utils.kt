@@ -1,8 +1,5 @@
 package utils
 
-import java.math.BigInteger
-import java.security.MessageDigest
-
 private object InputResources {
     fun open(path: String) =
         requireNotNull(javaClass.classLoader.getResourceAsStream(path)) {
@@ -18,23 +15,10 @@ fun String.readInputForEachLine(work: (String) -> Unit) =
         work(it)
     }
 
-fun <T> String.mapInputForEachLine(work: (String) -> T): List<T> =
-    this.readInput().map {
-        work(it)
-    }
-
-fun String.readInput() = this.asInputStream().bufferedReader().use { it.readLines() }
-
 fun <T> solve(
     year: Int,
     function: (lines: List<String>) -> T,
 ): T = function(readInput(year))
-
-/** Converts string to md5 hash. */
-fun String.md5() =
-    BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteArray()))
-        .toString(16)
-        .padStart(32, '0')
 
 /** Print first and Verify first == second */
 fun <T> Pair<T, T>.verify() {
@@ -50,7 +34,7 @@ fun readInput(
     day: Int,
 ): List<String> {
     val path = "$year/Day${day.toString().padStart(2, '0')}.txt"
-    val lines = path.readInput()
+    val lines = path.asInputStream().bufferedReader().use { it.readLines() }
     require(lines.any { it.isNotBlank() }) { "Input resource is blank: aoc$path" }
     return lines
 }
@@ -61,21 +45,4 @@ fun readInput(year: Int): List<String> {
     requireNotNull(name) { "Not found file name" }
     val day = name.substringBefore(".kt").removePrefix("Day").toInt()
     return readInput(year, day)
-}
-
-fun Map<Pair<Int, Int>, Char>.debug() {
-    val (rKeys, cKeys) = keys.unzip()
-    val (minR, maxR) = rKeys.run { minOrNull() to maxOrNull() }
-    val (minC, maxC) = cKeys.run { minOrNull() to maxOrNull() }
-    requireNotNull(minR)
-    requireNotNull(maxR)
-    requireNotNull(minC)
-    requireNotNull(maxC)
-    for (r in minR..maxR) {
-        for (c in minC..maxC) {
-            print(this[r to c])
-        }
-        println()
-    }
-    println()
 }

@@ -1,12 +1,15 @@
 package utils
 
-import kotlin.math.abs
+/** Cardinal directions in clockwise order, with (row, column) offsets. */
+enum class Direction(val diff: Pair<Int, Int>) {
+    NORTH(-1 to 0),
+    EAST(0 to 1),
+    SOUTH(1 to 0),
+    WEST(0 to -1);
 
-enum class Direction {
-    NORTH,
-    EAST,
-    SOUTH,
-    WEST;
+    fun rotateLeft() = entries[(ordinal + entries.size - 1) % entries.size]
+
+    fun rotateRight() = entries[(ordinal + 1) % entries.size]
 
     fun reverse() =
         when (this) {
@@ -17,16 +20,7 @@ enum class Direction {
         }
 }
 
-enum class Turn {
-    RIGHT,
-    LEFT,
-}
-
 data class Point(
     val x: Int,
     val y: Int,
-) {
-    constructor(pair: Pair<Int, Int>) : this(pair.first, pair.second)
-
-    fun manhattan(other: Point) = abs(x - other.x) + abs(y - other.y)
-}
+)

@@ -30,13 +30,6 @@ fun main() {
             EAST to setOf('-', 'J', '7'),
             WEST to setOf('-', 'L', 'F'),
         )
-    val directionToDiff =
-        mapOf(
-            NORTH to Pair(-1, 0),
-            SOUTH to Pair(1, 0),
-            EAST to Pair(0, 1),
-            WEST to Pair(0, -1),
-        )
 
     fun isConnected(
         direction: Direction,
@@ -48,8 +41,9 @@ fun main() {
         loop: Array<MutableSet<Pair<Int, Int>>>,
         starting: Queue<Triple<Int, Int, Int>>,
     ) {
-        val nr = curR + directionToDiff[direction]!!.first
-        val nc = curC + directionToDiff[direction]!!.second
+        val [rowOffset, columnOffset] = direction.diff
+        val nr = curR + rowOffset
+        val nc = curC + columnOffset
         if (nr !in maze.indices || nc !in maze.first().indices) return
         if (
             directionToTiles[direction]?.contains(maze[nr][nc]) == true &&
@@ -96,7 +90,7 @@ fun main() {
                 }
             }
             while (starting.isNotEmpty()) {
-                val (curR, curC, loopIndex) = starting.poll()
+                val [curR, curC, loopIndex] = starting.poll()
                 visited[loopIndex][curR][curC] = true
                 visitTile(maze[curR][curC], maze, visited, curR, curC, loopIndex, loop, starting)
             }
@@ -122,11 +116,12 @@ fun main() {
             }
 
             while (starting.isNotEmpty()) {
-                val (curR, curC) = starting.poll()
+                val [curR, curC] = starting.poll()
                 visited.add(curR to curC)
                 pipes[maze[curR to curC]]?.forEach { direction ->
-                    val nr = curR + directionToDiff[direction]!!.first
-                    val nc = curC + directionToDiff[direction]!!.second
+                    val [rowOffset, columnOffset] = direction.diff
+                    val nr = curR + rowOffset
+                    val nc = curC + columnOffset
                     if (visited.contains(nr to nc).not()) {
                         val pipe = maze[nr to nc]
                         if (pipe != null && pipes[pipe]?.contains(direction.reverse()) == true) {
@@ -137,7 +132,7 @@ fun main() {
             }
 
             val expandedGrid = mutableMapOf<Pair<Int, Int>, Char>()
-            maze.forEach { (point, char) ->
+            maze.forEach { [point, char] ->
                 val expandedPoint = point.first * 3 to point.second * 3
                 expandedGrid[expandedPoint] = if (char != '.' && point in visited) '#' else '.'
 
@@ -147,10 +142,10 @@ fun main() {
                     expandedGrid[nr to nc] = '.'
                 }
                 if (point in visited) {
-                    pipes[char]!!.forEach {
+                    pipes[char]?.forEach { direction ->
+                        val [rowOffset, columnOffset] = direction.diff
                         val moved =
-                            expandedPoint.first + directionToDiff[it]!!.first to
-                                expandedPoint.second + directionToDiff[it]!!.second
+                            expandedPoint.first + rowOffset to expandedPoint.second + columnOffset
                         expandedGrid[moved] = '#'
                     }
                 }
@@ -171,7 +166,9 @@ fun main() {
                 }
             }
 
-            maze.keys.count { expandedGrid[it.first * 3 to it.second * 3] == '.' }
+            maze.keys.count { (val first, val second) ->
+                expandedGrid[first * 3 to second * 3] == '.'
+            }
         }
 
     (part1() to 6701).verify()
